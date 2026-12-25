@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}{{ pagina.titulo_seo }}{% endblock %}
+{% block description %}{{ pagina.meta_desc }}{% endblock %}
+{% block canonical %}{{ base_url }}/{{ pagina.slug }}/{% endblock %}
+{% block og_url %}{{ base_url }}/{{ pagina.slug }}/{% endblock %}
+{% block og_title %}{{ pagina.titulo_seo }}{% endblock %}
+{% block og_desc %}{{ pagina.meta_desc }}{% endblock %}
+
+{% block schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for faq in pagina.faqs %}
+    {
+      "@type": "Question",
+      "name": {{ faq.pregunta | tojson }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ faq.respuesta | tojson }}
+      }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs" aria-label="Ruta de navegación">
+  <a href="/">Inicio</a> <span>/</span> <span>{{ pagina.h1 }}</span>
+</nav>
+
+<section class="hero-card card">
+  <span class="pill pill-accent">{{ pagina.etiqueta }}</span>
+  <h1>{{ pagina.h1 }}</h1>
+  <p class="subtitle">{{ pagina.subtitulo }}</p>
+</section>
+
+<!-- Espacio reservado futuro para anuncio display sin saltos de diseño (CLS) -->
+<!-- <div class="ad-slot"></div> -->
+
+<section class="calc-layout" aria-label="Simulador laboral">
+  <!-- PANEL IZQUIERDO: FORMULARIO -->
+  <form id="calc-form" class="card form-card" data-default-type="{{ pagina.tipo_defecto }}">
+    <h2>Introduce tus datos</h2>
+
+    <div class="field">
+      <label for="tipo-extincion">Motivo de finalización</label>
+      <select id="tipo-extincion" name="tipo">
+        <option value="baja_voluntaria">Baja voluntaria (0 días indemnización)</option>
+        <option value="improcedente">Despido improcedente (33 / 45 días por año)</option>
+        <option value="objetivo">Despido objetivo / causas ETOP (20 días por año)</option>
+        <option value="fin_temporal">Fin de contrato temporal (12 días por año)</option>
+      </select>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="fecha-alta">Fecha de inicio en la empresa</label>
+        <input type="date" id="fecha-alta" required value="2023-01-15">
+      </div>
+      <div class="field">
+        <label for="fecha-baja">Fecha de baja / despido</label>
+        <input type="date" id="fecha-baja" required value="2027-01-15">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="salario-mensual">Salario bruto mensual (€)</label>
+        <input type="number" id="salario-mensual" min="100" step="0.01" required value="1600">
+        <small>Sin contar las pagas extra si cobras 14 pagas.</small>
+      </div>
+      <div class="field">
+        <label for="num-pagas">Número de pagas al año</label>
+        <select id="num-pagas">
+          <option value="14">14 pagas (2 extras aparte)</option>
+          <option value="12">12 pagas (extras prorrateadas)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="vacaciones-disfrutadas">Vacaciones ya disfrutadas este año (días)</label>
+        <input type="number" id="vacaciones-disfrutadas" min="0" max="60" step="0.5" value="0">
+        <small>Se calculan sobre 30 días naturales/año.</small>
+      </div>
+      <div class="field">
+        <label for="dias-mes">Días trabajados del último mes</label>
+        <input type="number" id="dias-mes" min="0" max="31" step="1" placeholder="Automático">
+        <small>Déjalo vacío para usar el día de la fecha de baja.</small>
+      </div>
+    </div>
+
+    <p id="form-error" class="form-error" role="alert"></p>
+
+    <button type="submit" class="btn btn-primary btn-full">Calcular importe</button>
+  </form>
+
+  <!-- PANEL DERECHO: RESULTADOS -->
+  <aside class="card result-card" aria-live="polite">
+    <span class="eyebrow">Estimación bruta total</span>
+    <p id="res-total" class="big-total">0,00 €</p>
+    <p id="res-antiguedad" class="antiguedad-badge">Antigüedad computada: —</p>
+
+    <div class="breakdown">
+      <div class="breakdown-row">
+        <span>Salario días trabajados del mes</span>
+        <strong id="res-salario-mes">0,00 €</strong>
+      </div>
+      <div class="breakdown-row">
+        <span>Vacaciones no disfrutadas (<span id="res-vac-dias">0</span> días)</span>
+        <strong id="res-vacaciones">0,00 €</strong>
+      </div>
+      <div class="breakdown-row">
+        <span>Parte proporcional pagas extra</span>
+        <strong id="res-pagas-extra">0,00 €</strong>
+      </div>
+      <div class="breakdown-row subtotal">
+        <span>Subtotal Finiquito (bruto)</span>
+        <strong id="res-finiquito">0,00 €</strong>
+      </div>
+      <div class="breakdown-row highlight">
+        <span>Indemnización (<span id="res-indem-dias">0</span> días)</span>
+        <strong id="res-indemnizacion">0,00 €</strong>
+      </div>
+    </div>
+
+    <div class="meta-box">
+      <p>Salario bruto anual estimado: <strong id="res-anual">0,00 €</strong></p>
+      <p>Salario diario regulador: <strong id="res-diario">0,00 €/día</strong></p>
+    </div>
+  </aside>
+</section>
+
+<section class="card info-card">
+  <h2>Qué debes tener en cuenta en este caso</h2>
+  <p>{{ pagina.nota_legal_caso }}</p>
+</section>
+
+<section class="card faq-card" aria-labelledby="faq-title">
+  <h2 id="faq-title">Preguntas frecuentes</h2>
+  <div class="faq-list">
+    {% for faq in pagina.faqs %}
+    <details {% if loop.first %}open{% endif %}>
+      <summary>{{ faq.pregunta }}</summary>
+      <p>{{ faq.respuesta }}</p>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="related-section" aria-label="Otras calculadoras laborales">
+  <h2>Otras calculadoras relacionadas</h2>
+  <div class="related-grid">
+    {% for otra in paginas %}
+      {% if otra.slug != pagina.slug %}
+      <a href="/{{ otra.slug }}/" class="card related-card">
+        <span class="eyebrow">{{ otra.etiqueta }}</span>
+        <h3>{{ otra.h1 }}</h3>
+      </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/calculator.js" defer></script>
+{% endblock %}

@@ -1,0 +1,102 @@
+[
+  {
+    "slug": "calculadora-finiquito-baja-voluntaria",
+    "titulo_seo": "Calculadora de Finiquito por Baja Voluntaria 2027 (España)",
+    "meta_desc": "Calcula gratis tu finiquito por baja voluntaria en España: días trabajados del mes, vacaciones no disfrutadas y parte proporcional de pagas extras.",
+    "h1": "Calculadora de Finiquito por Baja Voluntaria",
+    "etiqueta": "Finiquito · Sin indemnización",
+    "subtitulo": "Obtén al instante el desglose bruto de días trabajados, vacaciones pendientes y pagas extras prorrateadas al dejar tu empleo voluntariamente.",
+    "tipo_defecto": "baja_voluntaria",
+    "resumen_corto": "Calcula salario del mes, vacaciones no disfrutadas y pagas extra al marcharte voluntariamente.",
+    "nota_legal_caso": "En una baja voluntaria no corresponde indemnización por despido, pero la empresa está obligada a abonarte íntegramente el finiquito (días trabajados del último mes, vacaciones generadas y no disfrutadas, y parte proporcional de pagas extra si no están prorrateadas). Recuerda respetar el preaviso de tu convenio colectivo (habitualmente 15 días).",
+    "faqs": [
+      {
+        "pregunta": "¿Tengo derecho a finiquito si pido la baja voluntaria?",
+        "respuesta": "Sí. El finiquito corresponde siempre, sea cual sea el motivo del fin de la relación laboral. Incluye los días trabajados del mes en curso, las vacaciones no disfrutadas y la parte proporcional de las pagas extraordinarias devengadas."
+      },
+      {
+        "pregunta": "¿Qué pasa si no cumplo los 15 días de preaviso?",
+        "respuesta": "Si tu convenio colectivo exige un preaviso (normalmente 15 días naturales) y te marchas antes, la empresa puede descontar del finiquito un día de salario por cada día de preaviso incumplido."
+      },
+      {
+        "pregunta": "¿Cuentan los días de vacaciones no disfrutadas para cotización?",
+        "respuesta": "Sí. La empresa cotiza por las vacaciones retribuidas y no disfrutadas tras la fecha de baja, lo que se refleja en tu vida laboral como situación asimilada al alta."
+      }
+    ]
+  },
+  {
+    "slug": "indemnizacion-despido-improcedente",
+    "titulo_seo": "Calculadora de Indemnización por Despido Improcedente 2027",
+    "meta_desc": "Calcula tu indemnización por despido improcedente (33 días por año y tramo anterior a 2012 a 45 días) más el finiquito completo en España.",
+    "h1": "Calculadora de Indemnización por Despido Improcedente",
+    "etiqueta": "33 / 45 días por año · Tope 24 mensualidades",
+    "subtitulo": "Calcula el importe exacto de tu despido improcedente aplicando el prorrateo por meses del Tribunal Supremo y el cálculo mixto si entraste antes del 12/02/2012.",
+    "tipo_defecto": "improcedente",
+    "resumen_corto": "33 días por año trabajado (y tramo previo a febrero de 2012 a 45 días) más finiquito.",
+    "nota_legal_caso": "El despido improcedente da derecho a 33 días de salario por año trabajado (con un tope de 24 mensualidades) para contratos posteriores al 12 de febrero de 2012. Si tu antigüedad es anterior, el primer tramo hasta esa fecha se calcula a 45 días por año. Además, las fracciones de mes se computan como un mes completo según doctrina del Tribunal Supremo.",
+    "faqs": [
+      {
+        "pregunta": "¿La indemnización por despido improcedente tributa en el IRPF?",
+        "respuesta": "No hasta el límite legal obligatorio (33/45 días por año) y con un máximo exento de 180.000 €, siempre que el despido sea reconocido en acto de conciliación (SMAC) o resolución judicial. El finiquito sí tributa con normalidad."
+      },
+      {
+        "pregunta": "¿Cómo se calcula el salario diario regulador?",
+        "respuesta": "Se divide el salario bruto anual total (incluyendo pagas extraordinarias y complementos salariales fijos) entre 365 días (o 366 en año bisiesto)."
+      },
+      {
+        "pregunta": "¿Qué plazo tengo para reclamar un despido improcedente?",
+        "respuesta": "Dispones de 20 días hábiles (sin contar sábados, domingos ni festivos) desde la fecha de efectos del despido para presentar la papeleta de conciliación."
+      }
+    ]
+  },
+  {
+    "slug": "indemnizacion-despido-objetivo",
+    "titulo_seo": "Calculadora de Indemnización por Despido Objetivo 2027 (20 días)",
+    "meta_desc": "Calcula gratis tu indemnización por despido objetivo (causas económicas, técnicas u organizativas) de 20 días por año trabajado y tu finiquito.",
+    "h1": "Calculadora de Indemnización por Despido Objetivo",
+    "etiqueta": "20 días por año · Tope 12 mensualidades",
+    "subtitulo": "Estima tu indemnización por despido objetivo (causas ETOP) a razón de 20 días por año trabajado junto con el desglose de tu finiquito.",
+    "tipo_defecto": "objetivo",
+    "resumen_corto": "20 días por año trabajado con máximo de 12 mensualidades por causas objetivas o ETOP.",
+    "nota_legal_caso": "En el despido por causas objetivas (económicas, técnicas, organizativas o de producción) corresponde una indemnización de 20 días de salario por año trabajado, con un tope máximo de 12 mensualidades, además de un preaviso obligatorio de 15 días.",
+    "faqs": [
+      {
+        "pregunta": "¿Cuándo debe pagar la empresa la indemnización por despido objetivo?",
+        "respuesta": "La empresa debe poner la indemnización a tu disposición en el mismo momento en que te entrega la carta de despido, salvo que alegue falta de liquidez acreditada por causa económica."
+      },
+      {
+        "pregunta": "¿Qué ocurre si la empresa no me da los 15 días de preaviso?",
+        "respuesta": "El despido no se vuelve improcedente por falta de preaviso, pero la empresa está obligada a abonarte en el finiquito los días de preaviso que no te haya concedido."
+      },
+      {
+        "pregunta": "¿Puedo cobrar el paro tras un despido objetivo?",
+        "respuesta": "Sí, el despido objetivo te coloca en situación legal de desempleo, por lo que puedes solicitar la prestación si cumples el periodo mínimo cotizado (360 días en los últimos 6 años)."
+      }
+    ]
+  },
+  {
+    "slug": "finiquito-fin-contrato-temporal",
+    "titulo_seo": "Calculadora de Finiquito e Indemnización Fin de Contrato Temporal 2027",
+    "meta_desc": "Calcula tu finiquito e indemnización por fin de contrato temporal en España (12 días por año trabajado), vacaciones pendientes y pagas extra.",
+    "h1": "Calculadora de Fin de Contrato Temporal",
+    "etiqueta": "12 días por año · Contratos temporales",
+    "subtitulo": "Calcula la indemnización de 12 días por año trabajado más tus vacaciones y pagas extras al finalizar un contrato por circunstancias de la producción.",
+    "tipo_defecto": "fin_temporal",
+    "resumen_corto": "Indemnización de 12 días por año trabajado más liquidación completa al acabar un contrato temporal.",
+    "nota_legal_caso": "La finalización de un contrato temporal por circunstancias de la producción da derecho a una indemnización de 12 días de salario por año trabajado (prorrateada por meses), salvo en contratos de sustitución (interinidad) o contratos formativos, que no generan indemnización pero sí finiquito.",
+    "faqs": [
+      {
+        "pregunta": "¿Todos los contratos temporales tienen indemnización de 12 días?",
+        "respuesta": "La tienen los contratos por circunstancias de la producción. Los contratos de sustitución de persona trabajadora y los contratos formativos no tienen esta indemnización, aunque sí derecho completo a finiquito."
+      },
+      {
+        "pregunta": "¿Cómo prorrateo los 12 días si trabajé menos de un año?",
+        "respuesta": "Corresponde aproximadamente 1 día de salario por cada mes trabajado (prorrateando las fracciones de mes). Nuestra calculadora aplica el cómputo exacto automáticamente."
+      },
+      {
+        "pregunta": "¿Qué pasa si la empresa me ofrece renovar y digo que no?",
+        "respuesta": "Si rechazas una prórroga en las mismas condiciones, puede considerarse baja voluntaria y perderías tanto la indemnización de 12 días como el acceso inmediato al paro."
+      }
+    ]
+  }
+]
