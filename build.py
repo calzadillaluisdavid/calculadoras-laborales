@@ -4,7 +4,7 @@ from datetime import date
 from pathlib import Path
 from jinja2 import Environment, FileSystemLoader
 
-BASE_URL = "https://laboral.luiscalzadilla.com"
+BASE_URL = "https://laboral.utilhoy.com.es"
 ROOT_DIR = Path(__file__).parent
 DATA_FILE = ROOT_DIR / "datos" / "paginas.json"
 TEMPLATES_DIR = ROOT_DIR / "plantillas"

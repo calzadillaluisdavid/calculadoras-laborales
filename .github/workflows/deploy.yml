@@ -1,4 +1,4 @@
-name: Compilar y desplegar laboral.luiscalzadilla.com
+name: Compilar y desplegar laboral.utilhoy.com.es
 
 on:
   push:
@@ -36,4 +36,4 @@ jobs:
           rsync -avz --delete \
             --chmod=D755,F644 \
             -e "ssh -i ~/.ssh/deploy_key" \
-            dist/ ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/var/www/laboral.luiscalzadilla.com/
+            dist/ ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/var/www/laboral.utilhoy.com.es/
