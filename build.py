@@ -42,17 +42,21 @@ def build() -> None:
     tpl_calc = env.get_template("calculadora.html")
     urls_sitemap = [f"{BASE_URL}/"]
 
-    for pagina in paginas:
+    for idx, pagina in enumerate(paginas):
         out_dir = DIST_DIR / pagina["slug"]
         out_dir.mkdir(parents=True, exist_ok=True)
+        otras = paginas[idx + 1:] + paginas[:idx]
+        relacionadas = otras[:6]
         html_page = tpl_calc.render(
             base_url=BASE_URL,
             pagina=pagina,
             paginas=paginas,
+            relacionadas=relacionadas,
             anio=date.today().year,
         )
         (out_dir / "index.html").write_text(html_page, encoding="utf-8")
         urls_sitemap.append(f"{BASE_URL}/{pagina['slug']}/")
+
 
     # 3. Generar robots.txt
     robots = f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n"

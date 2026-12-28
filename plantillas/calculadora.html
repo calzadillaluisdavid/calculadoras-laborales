@@ -165,6 +165,12 @@ block schema %}
           <option value="baja_voluntaria">
             Baja voluntaria (0 días indemnización)
           </option>
+          <option value="disciplinario">
+            Despido disciplinario (0 días si es procedente)
+          </option>
+          <option value="periodo_prueba">
+            No superación del periodo de prueba (0 días indemnización)
+          </option>
           <option value="improcedente">
             Despido improcedente (33 / 45 días por año)
           </option>
@@ -807,12 +813,12 @@ block schema %}
 >
   <h2>Otras calculadoras relacionadas</h2>
   <div class="related-grid">
-    {% for otra in paginas %} {% if otra.slug != pagina.slug %}
+    {% for otra in relacionadas %}
     <a href="/{{ otra.slug }}/" class="card related-card">
       <span class="eyebrow">{{ otra.etiqueta }}</span>
       <h3>{{ otra.h1 }}</h3>
     </a>
-    {% endif %} {% endfor %}
+    {% endfor %}
   </div>
 </section>
 {% endblock %} {% block scripts %}

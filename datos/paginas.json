@@ -2,10 +2,10 @@
   {
     "slug": "calculadora-finiquito-baja-voluntaria",
     "titulo_seo": "Calculadora de Finiquito por Baja Voluntaria 2027 (España)",
-    "meta_desc": "Calcula gratis tu finiquito por baja voluntaria en España: días trabajados del mes, vacaciones no disfrutadas y parte proporcional de pagas extras.",
+    "meta_desc": "Calcula gratis tu finiquito por baja voluntaria en España partiendo de tu sueldo neto o bruto: días trabajados del mes, vacaciones y pagas extras.",
     "h1": "Calculadora de Finiquito por Baja Voluntaria",
     "etiqueta": "Finiquito · Sin indemnización",
-    "subtitulo": "Obtén al instante el desglose bruto de días trabajados, vacaciones pendientes y pagas extras prorrateadas al dejar tu empleo voluntariamente.",
+    "subtitulo": "Obtén al instante el desglose de días trabajados, vacaciones pendientes y pagas extras prorrateadas al dejar tu empleo voluntariamente.",
     "tipo_defecto": "baja_voluntaria",
     "resumen_corto": "Calcula salario del mes, vacaciones no disfrutadas y pagas extra al marcharte voluntariamente.",
     "nota_legal_caso": "En una baja voluntaria no corresponde indemnización por despido, pero la empresa está obligada a abonarte íntegramente el finiquito (días trabajados del último mes, vacaciones generadas y no disfrutadas, y parte proporcional de pagas extra si no están prorrateadas). Recuerda respetar el preaviso de tu convenio colectivo (habitualmente 15 días).",
@@ -27,7 +27,7 @@
   {
     "slug": "indemnizacion-despido-improcedente",
     "titulo_seo": "Calculadora de Indemnización por Despido Improcedente 2027",
-    "meta_desc": "Calcula tu indemnización por despido improcedente (33 días por año y tramo anterior a 2012 a 45 días) más el finiquito completo en España.",
+    "meta_desc": "Calcula tu indemnización por despido improcedente (33 días por año y tramo anterior a 2012 a 45 días) más el finiquito neto y bruto en España.",
     "h1": "Calculadora de Indemnización por Despido Improcedente",
     "etiqueta": "33 / 45 días por año · Tope 24 mensualidades",
     "subtitulo": "Calcula el importe exacto de tu despido improcedente aplicando el prorrateo por meses del Tribunal Supremo y el cálculo mixto si entraste antes del 12/02/2012.",
@@ -55,7 +55,7 @@
     "meta_desc": "Calcula gratis tu indemnización por despido objetivo (causas económicas, técnicas u organizativas) de 20 días por año trabajado y tu finiquito.",
     "h1": "Calculadora de Indemnización por Despido Objetivo",
     "etiqueta": "20 días por año · Tope 12 mensualidades",
-    "subtitulo": "Estima tu indemnización por despido objetivo (causas ETOP) a razón de 20 días por año trabajado junto con el desglose de tu finiquito.",
+    "subtitulo": "Estima tu indemnización por despido objetivo (causas ETOP) a razón de 20 días por año trabajado junto con el desglose neto y bruto de tu finiquito.",
     "tipo_defecto": "objetivo",
     "resumen_corto": "20 días por año trabajado con máximo de 12 mensualidades por causas objetivas o ETOP.",
     "nota_legal_caso": "En el despido por causas objetivas (económicas, técnicas, organizativas o de producción) corresponde una indemnización de 20 días de salario por año trabajado, con un tope máximo de 12 mensualidades, además de un preaviso obligatorio de 15 días.",
@@ -90,12 +90,212 @@
         "respuesta": "La tienen los contratos por circunstancias de la producción. Los contratos de sustitución de persona trabajadora y los contratos formativos no tienen esta indemnización, aunque sí derecho completo a finiquito."
       },
       {
-        "pregunta": "¿Cómo prorrateo los 12 días si trabajé menos de un año?",
-        "respuesta": "Corresponde aproximadamente 1 día de salario por cada mes trabajado (prorrateando las fracciones de mes). Nuestra calculadora aplica el cómputo exacto automáticamente."
+        "pregunta": "¿Tributa en el IRPF la indemnización de fin de contrato temporal?",
+        "respuesta": "Sí. A diferencia del despido improcedente u objetivo, la indemnización de 12 días por finalización de contrato temporal está sujeta a retención de IRPF (aunque no cotiza a la Seguridad Social)."
       },
       {
         "pregunta": "¿Qué pasa si la empresa me ofrece renovar y digo que no?",
         "respuesta": "Si rechazas una prórroga en las mismas condiciones, puede considerarse baja voluntaria y perderías tanto la indemnización de 12 días como el acceso inmediato al paro."
+      }
+    ]
+  },
+  {
+    "slug": "calcular-finiquito-salario-neto",
+    "titulo_seo": "Calcular Finiquito sabiendo solo tu Sueldo Neto (sin nómina) 2027",
+    "meta_desc": "Calcula tu finiquito e indemnización poniendo solo lo que cobras en mano cada mes. Reconstruimos tu salario bruto con ajuste de 14 pagas y Modelo 145.",
+    "h1": "Calculadora de Finiquito desde tu Sueldo Neto",
+    "etiqueta": "Sin buscar la nómina · Neto → Bruto",
+    "subtitulo": "Introduce directamente lo que te ingresan en el banco cada mes. Reconstruimos tu salario bruto y aplicamos el IRPF (o el Modelo 145) para estimar tu liquidación.",
+    "tipo_defecto": "baja_voluntaria",
+    "resumen_corto": "Calcula tu finiquito poniendo solo lo que cobras en mano cada mes, sin necesitar la nómina delante.",
+    "nota_legal_caso": "El finiquito y las indemnizaciones se calculan legalmente sobre el salario bruto anual, pero puedes obtener una estimación muy precisa partiendo de tu ingreso neto habitual. Nuestro motor reconstruye tu bruto corrigiendo la prorrata de Seguridad Social en 14 pagas y aplicando la escala de IRPF española (o tu Modelo 145). Si luego consigues tu nómina, pulsa 'Mi salario Bruto' para clavar la cifra exacta.",
+    "faqs": [
+      {
+        "pregunta": "¿Es fiable calcular el finiquito partiendo del salario neto mensual?",
+        "respuesta": "Ofrece una aproximación muy cercana si indicas bien si cobras en 12 o 14 pagas y configuras tu % de IRPF o situación familiar (Modelo 145). Para reclamar formalmente ante la empresa, conviene verificar el bruto exacto en tus últimas nóminas."
+      },
+      {
+        "pregunta": "¿Por qué importa saber si tengo 12 o 14 pagas al partir del neto?",
+        "respuesta": "Porque en España, con 14 pagas la Seguridad Social se descuenta cada mes ordinario sobre la base prorrateada (14/12) y además generas parte proporcional de las dos pagas extra pendientes en el finiquito."
+      },
+      {
+        "pregunta": "¿Dónde miro mi salario bruto si quiero precisión del 100%?",
+        "respuesta": "En tu última nómina busca la casilla 'Total devengado' (suele aparecer en el bloque central antes de las deducciones de IRPF y Seguridad Social). Ese es tu bruto mensual."
+      }
+    ]
+  },
+  {
+    "slug": "finiquito-despido-disciplinario",
+    "titulo_seo": "Calculadora de Finiquito por Despido Disciplinario 2027 (España)",
+    "meta_desc": "Calcula cuánto te corresponde cobrar de finiquito en un despido disciplinario en España: días trabajados, vacaciones, pagas extra y qué pasa si reclamas.",
+    "h1": "Calculadora de Finiquito por Despido Disciplinario",
+    "etiqueta": "Finiquito íntegro · Sin indemnización si es procedente",
+    "subtitulo": "Aunque te despidan por causas disciplinarias, la empresa debe pagarte siempre tu finiquito completo. Calcula aquí el importe y comprueba qué cobrarías si fuese improcedente.",
+    "tipo_defecto": "disciplinario",
+    "resumen_corto": "Calcula tu liquidación obligatoria en un despido disciplinario y compara con el improcedente.",
+    "nota_legal_caso": "El despido disciplinario procedente no da derecho a indemnización ni exige preaviso de 15 días, pero nunca te quita el derecho al finiquito (salario trabajado del mes, vacaciones pendientes y pagas extra generadas) ni al paro si tienes cotización suficiente. Si las causas de la carta no son ciertas o desproporcionadas, dispones de 20 días hábiles para impugnarlo y reclamar la indemnización de 33/45 días.",
+    "faqs": [
+      {
+        "pregunta": "¿Tengo derecho a paro tras un despido disciplinario?",
+        "respuesta": "Sí. Cualquier despido (incluido el disciplinario) coloca al trabajador en situación legal de desempleo. Podrás solicitar la prestación ante el SEPE en los 15 días hábiles siguientes si cumples el tiempo mínimo cotizado."
+      },
+      {
+        "pregunta": "¿Me pueden retener el finiquito en un despido disciplinario?",
+        "respuesta": "No. El finiquito corresponde a salario y descansos ya generados con tu trabajo. Si la empresa no te lo paga o no estás conforme con los motivos del despido, firma siempre añadiendo 'No conforme' y la fecha real."
+      },
+      {
+        "pregunta": "¿Cómo sé cuánto cobraría si gano la improcedencia?",
+        "respuesta": "En esta misma calculadora solo tienes que cambiar el selector 'Motivo de finalización' a 'Despido improcedente' para ver al instante la indemnización que podrías negociar en el SMAC."
+      }
+    ]
+  },
+  {
+    "slug": "finiquito-periodo-de-prueba",
+    "titulo_seo": "Calculadora de Finiquito por No Superar el Periodo de Prueba 2027",
+    "meta_desc": "Calcula cuánto debes cobrar si te despiden o te marchas durante el periodo de prueba en España: días trabajados, vacaciones generadas y pagas extras.",
+    "h1": "Calculadora de Finiquito en Periodo de Prueba",
+    "etiqueta": "Sin preaviso ni indemnización · Sí finiquito",
+    "subtitulo": "Comprueba exactamente cuánto te tiene que liquidar la empresa por los días trabajados, las vacaciones devengadas y la parte proporcional de pagas extra.",
+    "tipo_defecto": "periodo_prueba",
+    "resumen_corto": "Calcula tu liquidación si finaliza el contrato durante el periodo de prueba por decisión tuya o de la empresa.",
+    "nota_legal_caso": "Durante el periodo de prueba pactado por escrito en el contrato, tanto la empresa como el trabajador pueden finalizar la relación laboral sin preaviso y sin indemnización. No obstante, la empresa debe abonarte hasta el último euro del finiquito: cada día trabajado, los días proporcionales de vacaciones generadas y la prorrata de pagas extra.",
+    "faqs": [
+      {
+        "pregunta": "¿Cuántos días de vacaciones genero si trabajé solo un mes en periodo de prueba?",
+        "respuesta": "Se generan aproximadamente 2,5 días naturales de vacaciones por cada mes trabajado (30 días al año). Si no las disfrutaste, la empresa debe pagártelas en el finiquito."
+      },
+      {
+        "pregunta": "¿Tengo paro si no supero el periodo de prueba?",
+        "respuesta": "Si la decisión es de la empresa, tendrás derecho a paro siempre que hayan pasado más de 3 meses desde una baja voluntaria anterior (si la hubo) y cumplas los requisitos de cotización. Si te marchas tú voluntariamente en periodo de prueba, no tendrás derecho a paro."
+      },
+      {
+        "pregunta": "¿Es válido el periodo de prueba si ya había trabajado antes en la misma empresa?",
+        "respuesta": "El Estatuto de los Trabajadores declara nulo el pacto de periodo de prueba cuando el trabajador ya haya desempeñado las mismas funciones con anterioridad en la empresa bajo cualquier modalidad de contrato."
+      }
+    ]
+  },
+  {
+    "slug": "calculadora-vacaciones-no-disfrutadas",
+    "titulo_seo": "Calculadora de Vacaciones No Disfrutadas en Finiquito 2027 (España)",
+    "meta_desc": "Calcula cuántos días de vacaciones pendientes tienes y cuánto dinero neto y bruto deben pagarte en el finiquito al finalizar tu contrato en España.",
+    "h1": "Calculadora de Vacaciones No Disfrutadas",
+    "etiqueta": "30 días naturales/año · 2,5 días por mes",
+    "subtitulo": "Descubre cuántos días de vacaciones has generado este año, resta los que ya disfrutaste y obtén su valor exacto en euros dentro de tu finiquito.",
+    "tipo_defecto": "baja_voluntaria",
+    "resumen_corto": "Calcula cuántos días de vacaciones te quedan por cobrar y su importe exacto en el finiquito.",
+    "nota_legal_caso": "En España las vacaciones anuales mínimas son de 30 días naturales (equivalente a unos 2,5 días por mes trabajado). No se pueden sustituir por dinero mientras el contrato sigue vigente, salvo al finalizar la relación laboral: en ese momento la empresa debe abonarte cada día generado y no disfrutado tomando como base tu salario diario (con pagas extra incluidas).",
+    "faqs": [
+      {
+        "pregunta": "¿Cómo se calcula el valor de un día de vacaciones no disfrutadas?",
+        "respuesta": "Se divide tu salario bruto anual (incluyendo las 12 mensualidades, las pagas extras y complementos salariales fijos) entre 365 días, y se multiplica por el número de días naturales de vacaciones pendientes."
+      },
+      {
+        "pregunta": "¿Qué pasa si he disfrutado más vacaciones de las que había generado?",
+        "respuesta": "Si a fecha de baja has gastado más días de los proporcionalmente devengados ese año, la empresa puede descontar del finiquito los días disfrutados en exceso."
+      },
+      {
+        "pregunta": "¿Cuándo puedo pedir el paro si me pagan vacaciones no disfrutadas?",
+        "respuesta": "El plazo de 15 días hábiles para solicitar el paro en el SEPE empieza a contar una vez transcurridos los días de vacaciones retribuidas y no disfrutadas, ya que durante esos días sigues cotizando."
+      }
+    ]
+  },
+  {
+    "slug": "finiquito-contrato-media-jornada",
+    "titulo_seo": "Calculadora de Finiquito e Indemnización Contrato Media Jornada 2027",
+    "meta_desc": "Calcula tu finiquito e indemnización con contrato a tiempo parcial o media jornada en España. Los mismos días legales calculados sobre tu salario real.",
+    "h1": "Calculadora de Finiquito a Media Jornada / Tiempo Parcial",
+    "etiqueta": "Tiempo parcial · Mismos días de vacaciones e indemnización",
+    "subtitulo": "Comprueba tu finiquito e indemnización con contrato a tiempo parcial: introduce lo que cobras realmente al mes y obtén el desglose completo.",
+    "tipo_defecto": "improcedente",
+    "resumen_corto": "Estima tu finiquito e indemnización si trabajas a media jornada o con contrato a tiempo parcial.",
+    "nota_legal_caso": "Un trabajador a media jornada o tiempo parcial tiene exactamente los mismos derechos de días de vacaciones (30 días naturales al año) y los mismos días de indemnización por año trabajado (33, 20 o 12 días) que uno a jornada completa. La única diferencia es que el salario diario regulador se calcula directamente sobre tu remuneración real a tiempo parcial, por lo que no debes multiplicar ni dividir tu sueldo manualmente.",
+    "faqs": [
+      {
+        "pregunta": "¿Tengo menos días de vacaciones por trabajar a media jornada?",
+        "respuesta": "No. Tienes los mismos 30 días naturales de vacaciones al año (o los que marque tu convenio). Lo que es proporcional a tu jornada es el sueldo que cobras durante esos días, no el número de días."
+      },
+      {
+        "pregunta": "¿Cómo meto mi sueldo en la calculadora si trabajo 20 horas semanales?",
+        "respuesta": "Introduce exactamente lo que te ingresan en tu cuenta (o tu bruto real de nómina) por esas 20 horas. El simulador calculará automáticamente tu salario diario real y tus retenciones ajustadas a tu nivel de ingresos."
+      },
+      {
+        "pregunta": "¿Qué ocurre si pasé de jornada completa a media jornada antes del despido?",
+        "respuesta": "Por regla general, salvo casos protegidos como reducción de jornada por guarda legal de hijos o cuidado de familiares (donde la indemnización se calcula como si no hubiera reducción), se toma el salario vigente en el momento del despido."
+      }
+    ]
+  },
+  {
+    "slug": "finiquito-fijo-discontinuo",
+    "titulo_seo": "Calculadora de Finiquito Fijo Discontinuo 2027 (Fin de Campaña y Despido)",
+    "meta_desc": "Calcula tu finiquito de contrato fijo discontinuo al terminar la campaña (sin indemnización) o si sufres falta de llamamiento o despido (33 días/año).",
+    "h1": "Calculadora de Finiquito para Fijo Discontinuo",
+    "etiqueta": "Fin de campaña · Despido o falta de llamamiento",
+    "subtitulo": "Estima tu liquidación al finalizar el periodo de actividad (pase a inactividad) o calcula la indemnización si la empresa no te vuelve a llamar.",
+    "tipo_defecto": "baja_voluntaria",
+    "resumen_corto": "Liquidación al terminar la campaña de un contrato fijo discontinuo o indemnización por falta de llamamiento.",
+    "nota_legal_caso": "Al finalizar la campaña o temporada de un contrato fijo discontinuo no hay extinción del contrato, sino pase a inactividad: corresponde el finiquito de ese periodo (días trabajados, vacaciones no disfrutadas y pagas extra generadas durante la campaña), sin indemnización. Si llega la nueva campaña y la empresa no te realiza el llamamiento, equivale a un despido improcedente (33 días por año) calculado sobre los periodos efectivamente trabajados (y para antigüedad de trienios cuenta todo el vínculo).",
+    "faqs": [
+      {
+        "pregunta": "¿Me corresponde indemnización cuando termina la temporada siendo fijo discontinuo?",
+        "respuesta": "No. El fin de campaña supone el pase a situación de inactividad (con acceso al paro si cumples requisitos) y el pago del finiquito pendiente de esa temporada, pero tu contrato sigue vivo para el siguiente llamamiento."
+      },
+      {
+        "pregunta": "¿Cómo se calcula la indemnización si despiden a un fijo discontinuo?",
+        "respuesta": "Salvo mejora de convenio, a efectos de indemnización por despido se computan los periodos de actividad efectivamente trabajados (no los meses de inactividad). Para calcularlo aquí, pon unas fechas que abarquen el tiempo total trabajado."
+      },
+      {
+        "pregunta": "¿Qué plazo tengo si la empresa no me llama al empezar la campaña?",
+        "respuesta": "Tienes 20 días hábiles desde el momento en que tengas conocimiento de la falta de llamamiento para reclamar por despido improcedente."
+      }
+    ]
+  },
+  {
+    "slug": "indemnizacion-despido-anterior-2012",
+    "titulo_seo": "Calculadora Indemnización Despido 45 y 33 días (Anterior a 2012)",
+    "meta_desc": "Calcula gratis tu indemnización mixta por despido improcedente si entraste antes del 12 de febrero de 2012: doble tramo de 45 y 33 días con topes legales.",
+    "h1": "Calculadora de Indemnización Mixta (45 / 33 días)",
+    "etiqueta": "Contratos anteriores al 12/02/2012 · Doble tramo",
+    "subtitulo": "Calcula automáticamente los dos tramos de tu indemnización por despido improcedente: 45 días por año hasta el 11/02/2012 y 33 días desde el 12/02/2012.",
+    "tipo_defecto": "improcedente",
+    "resumen_corto": "Cálculo exacto de doble tramo (45 días pre-2012 y 33 días post-2012) con verificación de topes de 720 y 1.260 días.",
+    "nota_legal_caso": "Los contratos firmados antes del 12 de febrero de 2012 tienen un régimen transitorio de doble tramo en caso de despido improcedente: el tiempo trabajado hasta esa fecha se indemniza a 45 días por año y el posterior a 33 días por año. La suma total tiene un tope de 720 días (24 mensualidades), salvo que solo con el primer tramo anterior a 2012 ya superes esos 720 días, en cuyo caso conservas ese acumulado con el límite máximo de 42 mensualidades (1.260 días).",
+    "faqs": [
+      {
+        "pregunta": "¿Qué pasa si antes de 2012 ya había acumulado más de 720 días de indemnización?",
+        "respuesta": "No pierdes lo generado antes de la reforma: mantienes los días acumulados hasta el 11 de febrero de 2012 (con tope de 42 mensualidades o 1.260 días), pero a partir de esa fecha ya no sumas días adicionales del segundo tramo."
+      },
+      {
+        "pregunta": "¿Esta indemnización tan alta está exenta de IRPF?",
+        "respuesta": "La indemnización obligatoria por despido improcedente (reconocido en SMAC o sentencia) está exenta de IRPF hasta un límite máximo absoluto de 180.000 €. La parte que supere 180.000 € tributa como rendimiento del trabajo (con posible reducción del 30% por irregularidad si se cumplen requisitos)."
+      },
+      {
+        "pregunta": "¿El simulador aplica el doble tramo automáticamente?",
+        "respuesta": "Sí. Solo tienes que indicar tu fecha real de alta anterior al 12/02/2012 y el motor separará ambos tramos y comprobará automáticamente los topes de 720 y 1.260 días."
+      }
+    ]
+  },
+  {
+    "slug": "indemnizacion-despido-baja-medica",
+    "titulo_seo": "Calculadora de Finiquito e Indemnización por Despido estando de Baja Médica 2027",
+    "meta_desc": "Calcula cuánto te corresponde si te despiden estando de baja médica (IT) en España: finiquito, indemnización improcedente y cuándo puede ser nulo.",
+    "h1": "Calculadora de Despido estando de Baja Médica",
+    "etiqueta": "Incapacidad Temporal · Improcedente o Nulo",
+    "subtitulo": "Estima tu finiquito e indemnización si recibes una carta de despido durante una baja por enfermedad o accidente laboral, y conoce tus derechos bajo la Ley 15/2022.",
+    "tipo_defecto": "improcedente",
+    "resumen_corto": "Calcula tu liquidación e indemnización si te despiden estando de baja médica (incapacidad temporal).",
+    "nota_legal_caso": "Estar de baja médica no impide físicamente que una empresa entregue una carta de despido, pero despedir a causa de la enfermedad vulnera la Ley 15/2022 de igualdad de trato y puede declararse despido nulo (readmisión obligatoria, salarios de tramitación e indemnización adicional por daños morales) o, subsidiariamente, improcedente (33/45 días por año). Además, siempre debes cobrar el finiquito completo incluyendo las vacaciones que no pudiste disfrutar por estar de baja.",
+    "faqs": [
+      {
+        "pregunta": "¿Pierdo mis vacaciones si estoy de baja médica y me despiden?",
+        "respuesta": "No. Las vacaciones coincidiendo con una incapacidad temporal no se pierden; si el contrato se extingue antes de poder disfrutarlas, la empresa debe pagártelas íntegras en el finiquito."
+      },
+      {
+        "pregunta": "¿Qué pasa con la prestación por baja médica si me despiden?",
+        "respuesta": "Sigues cobrando la prestación por incapacidad temporal (pago directo de la Mutua o el INSS) hasta recibir el alta médica. Si la baja es por enfermedad común, ese tiempo posterior al despido se descuenta de tu paro acumulado (no ocurre así en accidente laboral)."
+      },
+      {
+        "pregunta": "¿Cuánto tiempo tengo para demandar un despido durante una baja médica?",
+        "respuesta": "El plazo es estrictamente de 20 días hábiles desde la fecha de efectos del despido, aunque sigas de baja médica. Acude a un abogado laboralista o sindicato cuanto antes."
       }
     ]
   }

@@ -1,71 +1,71 @@
 (() => {
-  const form = document.getElementById('calc-form');
+  const form = document.getElementById("calc-form");
   if (!form) return;
 
-  const eur = new Intl.NumberFormat('es-ES', {
-    style: 'currency',
-    currency: 'EUR',
+  const eur = new Intl.NumberFormat("es-ES", {
+    style: "currency",
+    currency: "EUR",
   });
 
   // Controles básicos
-  const salaryModeIn = document.getElementById('salary-mode');
-  const salaryInput = document.getElementById('salario-mensual');
-  const salaryLabel = document.getElementById('salario-label');
-  const salaryHelp = document.getElementById('salario-help');
-  const numPagasIn = document.getElementById('num-pagas');
-  const pagasHint = document.getElementById('pagas-hint');
-  const tipoSelect = document.getElementById('tipo-extincion');
-  const altaIn = document.getElementById('fecha-alta');
-  const bajaIn = document.getElementById('fecha-baja');
-  const precisePanel = document.getElementById('precise-panel');
+  const salaryModeIn = document.getElementById("salary-mode");
+  const salaryInput = document.getElementById("salario-mensual");
+  const salaryLabel = document.getElementById("salario-label");
+  const salaryHelp = document.getElementById("salario-help");
+  const numPagasIn = document.getElementById("num-pagas");
+  const pagasHint = document.getElementById("pagas-hint");
+  const tipoSelect = document.getElementById("tipo-extincion");
+  const altaIn = document.getElementById("fecha-alta");
+  const bajaIn = document.getElementById("fecha-baja");
+  const precisePanel = document.getElementById("precise-panel");
 
   // Controles IRPF (Exacto + Modelo 145)
-  const irpfModeIn = document.getElementById('irpf-mode');
-  const irpfExactBox = document.getElementById('irpf-exact-box');
-  const irpfM145Box = document.getElementById('irpf-m145-box');
-  const irpfManualIn = document.getElementById('irpf-manual');
-  const m145SitIn = document.getElementById('m145-situacion');
-  const m145HijosIn = document.getElementById('m145-hijos');
-  const m145Sit1Note = document.getElementById('m145-sit1-note');
-  const m145HijosExtras = document.getElementById('m145-hijos-extras');
-  const m145Menores3In = document.getElementById('m145-menores3');
-  const m145PorEnteroWrap = document.getElementById('m145-por-entero-wrap');
-  const m145PorEnteroIn = document.getElementById('m145-por-entero');
-  const m145EdadIn = document.getElementById('m145-edad');
-  const m145DiscapIn = document.getElementById('m145-discapacidad');
-  const m145AscIn = document.getElementById('m145-ascendientes');
-  const m145TempCortoIn = document.getElementById('m145-temporal-corto');
-  const m145MovGeoIn = document.getElementById('m145-movilidad');
-  const m145HipotecaIn = document.getElementById('m145-hipoteca');
+  const irpfModeIn = document.getElementById("irpf-mode");
+  const irpfExactBox = document.getElementById("irpf-exact-box");
+  const irpfM145Box = document.getElementById("irpf-m145-box");
+  const irpfManualIn = document.getElementById("irpf-manual");
+  const m145SitIn = document.getElementById("m145-situacion");
+  const m145HijosIn = document.getElementById("m145-hijos");
+  const m145Sit1Note = document.getElementById("m145-sit1-note");
+  const m145HijosExtras = document.getElementById("m145-hijos-extras");
+  const m145Menores3In = document.getElementById("m145-menores3");
+  const m145PorEnteroWrap = document.getElementById("m145-por-entero-wrap");
+  const m145PorEnteroIn = document.getElementById("m145-por-entero");
+  const m145EdadIn = document.getElementById("m145-edad");
+  const m145DiscapIn = document.getElementById("m145-discapacidad");
+  const m145AscIn = document.getElementById("m145-ascendientes");
+  const m145TempCortoIn = document.getElementById("m145-temporal-corto");
+  const m145MovGeoIn = document.getElementById("m145-movilidad");
+  const m145HipotecaIn = document.getElementById("m145-hipoteca");
 
   // Controles Seguridad Social (Perfiles + Desglose + Exacto)
-  const ssModeIn = document.getElementById('ss-mode');
-  const ssPerfilBox = document.getElementById('ss-perfil-box');
-  const ssExactBox = document.getElementById('ss-exact-box');
-  const ssPerfilIn = document.getElementById('ss-perfil');
-  const ssCcIn = document.getElementById('ss-cc');
-  const ssDesempleoIn = document.getElementById('ss-desempleo');
-  const ssFpIn = document.getElementById('ss-fp');
-  const ssMeiIn = document.getElementById('ss-mei');
-  const ssTopeIn = document.getElementById('ss-tope');
-  const ssBreakdownTotal = document.getElementById('ss-breakdown-total');
-  const ssManualIn = document.getElementById('ss-manual');
+  const ssModeIn = document.getElementById("ss-mode");
+  const ssPerfilBox = document.getElementById("ss-perfil-box");
+  const ssExactBox = document.getElementById("ss-exact-box");
+  const ssPerfilIn = document.getElementById("ss-perfil");
+  const ssCcIn = document.getElementById("ss-cc");
+  const ssDesempleoIn = document.getElementById("ss-desempleo");
+  const ssFpIn = document.getElementById("ss-fp");
+  const ssMeiIn = document.getElementById("ss-mei");
+  const ssTopeIn = document.getElementById("ss-tope");
+  const ssBreakdownTotal = document.getElementById("ss-breakdown-total");
+  const ssManualIn = document.getElementById("ss-manual");
 
   // Otros ajustes
-  const vacDisfrutadasIn = document.getElementById('vacaciones-disfrutadas');
-  const diasMesIn = document.getElementById('dias-mes');
-  const devengoExtrasIn = document.getElementById('devengo-extras');
-  const complementosIn = document.getElementById('complementos-fijos');
-  const preavisoWrap = document.getElementById('preaviso-wrapper');
-  const diasPreavisoIn = document.getElementById('dias-preaviso');
+  const vacDisfrutadasIn = document.getElementById("vacaciones-disfrutadas");
+  const diasMesIn = document.getElementById("dias-mes");
+  const devengoExtrasIn = document.getElementById("devengo-extras");
+  const complementosIn = document.getElementById("complementos-fijos");
+  const preavisoWrap = document.getElementById("preaviso-wrapper");
+  const diasPreavisoIn = document.getElementById("dias-preaviso");
 
   const SS_PRESETS = {
-    indef_2027: { cc: 4.70, desempleo: 1.55, fp: 0.10, mei: 0.17, tope: 5101 },
-    temp_2027: { cc: 4.70, desempleo: 1.60, fp: 0.10, mei: 0.17, tope: 5101 },
-    indef_2026: { cc: 4.70, desempleo: 1.55, fp: 0.10, mei: 0.15, tope: 5101 },
-    temp_2026: { cc: 4.70, desempleo: 1.60, fp: 0.10, mei: 0.15, tope: 5101 },
-    sin_desempleo: { cc: 4.70, desempleo: 0.00, fp: 0.00, mei: 0.17, tope: 5101 },
-    exento: { cc: 0.00, desempleo: 0.00, fp: 0.00, mei: 0.00, tope: 5101 },
+    indef_2027: { cc: 4.7, desempleo: 1.55, fp: 0.1, mei: 0.17, tope: 5101 },
+    temp_2027: { cc: 4.7, desempleo: 1.6, fp: 0.1, mei: 0.17, tope: 5101 },
+    indef_2026: { cc: 4.7, desempleo: 1.55, fp: 0.1, mei: 0.15, tope: 5101 },
+    temp_2026: { cc: 4.7, desempleo: 1.6, fp: 0.1, mei: 0.15, tope: 5101 },
+    sin_desempleo: { cc: 4.7, desempleo: 0.0, fp: 0.0, mei: 0.17, tope: 5101 },
+    exento: { cc: 0.0, desempleo: 0.0, fp: 0.0, mei: 0.0, tope: 5101 },
   };
 
   const defaultType = form.dataset.defaultType;
@@ -81,7 +81,7 @@
   function getSsConfig() {
     const ssMode = ssModeIn.value;
     const topeMensual = Math.max(1000, parseFloat(ssTopeIn.value) || 5101);
-    if (ssMode === 'exacto') {
+    if (ssMode === "exacto") {
       const pct = Math.min(25, Math.max(0, parseFloat(ssManualIn.value) || 0));
       return { rate: pct / 100, pct, topeMensual, isCustom: true };
     }
@@ -90,7 +90,7 @@
     const fp = Math.max(0, parseFloat(ssFpIn.value) || 0);
     const mei = Math.max(0, parseFloat(ssMeiIn.value) || 0);
     const pct = cc + des + fp + mei;
-    ssBreakdownTotal.textContent = `${pct.toFixed(2).replace('.', ',')}%`;
+    ssBreakdownTotal.textContent = `${pct.toFixed(2).replace(".", ",")}%`;
     return { rate: pct / 100, pct, topeMensual, isCustom: false };
   }
 
@@ -98,7 +98,10 @@
     const sit = parseInt(m145SitIn.value, 10) || 3;
     const hijosRaw = parseInt(m145HijosIn.value, 10) || 0;
     const hijos = sit === 1 ? Math.max(1, hijosRaw) : Math.max(0, hijosRaw);
-    const menores3 = Math.min(hijos, Math.max(0, parseInt(m145Menores3In.value, 10) || 0));
+    const menores3 = Math.min(
+      hijos,
+      Math.max(0, parseInt(m145Menores3In.value, 10) || 0),
+    );
     const porEntero = sit === 1 ? true : m145PorEnteroIn.checked;
 
     return {
@@ -119,7 +122,7 @@
     const tramos = [
       [12450, 0.19],
       [20200, 0.24],
-      [35200, 0.30],
+      [35200, 0.3],
       [60000, 0.37],
       [300000, 0.45],
       [Infinity, 0.47],
@@ -167,8 +170,8 @@
     const ssAnnual = Math.min(grossAnnual, ssCfg.topeMensual * 12) * ssCfg.rate;
     let gastosOtros = 2000;
     if (m145.movilidadGeo) gastosOtros += 2000;
-    if (m145.discapacidad === '33a64') gastosOtros += 3500;
-    if (m145.discapacidad === '33a64_mov' || m145.discapacidad === '65mas') {
+    if (m145.discapacidad === "33a64") gastosOtros += 3500;
+    if (m145.discapacidad === "33a64_mov" || m145.discapacidad === "65mas") {
       gastosOtros += 7750;
     }
 
@@ -186,18 +189,25 @@
 
     // Mínimo personal y familiar (Arts. 57–60 LIRPF)
     let minPersonal = 5550;
-    if (m145.edad === '65a74') minPersonal += 1150;
-    if (m145.edad === '75mas') minPersonal += 2550;
+    if (m145.edad === "65a74") minPersonal += 1150;
+    if (m145.edad === "75mas") minPersonal += 2550;
 
-    if (m145.discapacidad === '33a64') minPersonal += 3000;
-    if (m145.discapacidad === '33a64_mov') minPersonal += 6000;
-    if (m145.discapacidad === '65mas') minPersonal += 12000;
+    if (m145.discapacidad === "33a64") minPersonal += 3000;
+    if (m145.discapacidad === "33a64_mov") minPersonal += 6000;
+    if (m145.discapacidad === "65mas") minPersonal += 12000;
 
-    const minDesc = minimoDescendientes(m145.hijos, m145.menores3, m145.porEntero);
+    const minDesc = minimoDescendientes(
+      m145.hijos,
+      m145.menores3,
+      m145.porEntero,
+    );
     const minAsc = m145.ascendientes * 1150;
     const minTotal = minPersonal + minDesc + minAsc;
 
-    const cuotaBase = Math.max(0, cuotaEscalaIRPF(baseRet) - cuotaEscalaIRPF(minTotal));
+    const cuotaBase = Math.max(
+      0,
+      cuotaEscalaIRPF(baseRet) - cuotaEscalaIRPF(minTotal),
+    );
     // Tope legal Art. 85.3 RIRPF para evitar saltos bruscos sobre el umbral
     const cuota = Math.min(cuotaBase, 0.43 * (grossAnnual - umbral));
 
@@ -214,7 +224,9 @@
   function netFromGrossPay(grossPay, numPagas, ssCfg, manualIrpfRate, m145) {
     const annual = grossPay * numPagas;
     const irpfRate =
-      manualIrpfRate !== null ? manualIrpfRate : calcIrpfM145(annual, ssCfg, m145);
+      manualIrpfRate !== null
+        ? manualIrpfRate
+        : calcIrpfM145(annual, ssCfg, m145);
     const ssBaseMonth = Math.min(grossPay * (numPagas / 12), ssCfg.topeMensual);
     const net = grossPay - grossPay * irpfRate - ssBaseMonth * ssCfg.rate;
     return { net, irpfRate };
@@ -225,7 +237,13 @@
     let hi = targetNet * 2.5 + 150;
     for (let i = 0; i < 42; i++) {
       const mid = (lo + hi) / 2;
-      const { net } = netFromGrossPay(mid, numPagas, ssCfg, manualIrpfRate, m145);
+      const { net } = netFromGrossPay(
+        mid,
+        numPagas,
+        ssCfg,
+        manualIrpfRate,
+        m145,
+      );
       if (net < targetNet) {
         lo = mid;
       } else {
@@ -233,7 +251,13 @@
       }
     }
     const grossPay = (lo + hi) / 2;
-    const { irpfRate } = netFromGrossPay(grossPay, numPagas, ssCfg, manualIrpfRate, m145);
+    const { irpfRate } = netFromGrossPay(
+      grossPay,
+      numPagas,
+      ssCfg,
+      manualIrpfRate,
+      m145,
+    );
     return { grossPay, irpfRate };
   }
 
@@ -241,7 +265,7 @@
   // 2. FECHAS E INDEMNIZACIÓN
   // =========================================================
   function parseLocalDate(str) {
-    const [y, m, d] = str.split('-').map(Number);
+    const [y, m, d] = str.split("-").map(Number);
     return new Date(y, m - 1, d);
   }
 
@@ -260,19 +284,27 @@
   }
 
   function calcularDiasIndemnizacion(tipo, alta, baja) {
-    if (tipo === 'baja_voluntaria') return 0;
+    if (
+      tipo === "baja_voluntaria" ||
+      tipo === "disciplinario" ||
+      tipo === "periodo_prueba"
+    )
+      return 0;
     const mesesTotales = mesesProrrateados(alta, baja);
 
-    if (tipo === 'fin_temporal') return (mesesTotales / 12) * 12;
-    if (tipo === 'objetivo') return Math.min((mesesTotales / 12) * 20, 360);
+    if (tipo === "fin_temporal") return (mesesTotales / 12) * 12;
+    if (tipo === "objetivo") return Math.min((mesesTotales / 12) * 20, 360);
 
-    if (tipo === 'improcedente') {
+    if (tipo === "improcedente") {
       const fechaReforma = new Date(2012, 1, 12);
       if (alta >= fechaReforma) {
         return Math.min((mesesTotales / 12) * 33, 720);
       }
       const finTramo1 = new Date(2012, 1, 11);
-      const mesesTramo1 = mesesProrrateados(alta, baja < finTramo1 ? baja : finTramo1);
+      const mesesTramo1 = mesesProrrateados(
+        alta,
+        baja < finTramo1 ? baja : finTramo1,
+      );
       const diasTramo1 = (mesesTramo1 / 12) * 45;
 
       if (baja <= finTramo1) return Math.min(diasTramo1, 1260);
@@ -288,47 +320,56 @@
   // =========================================================
   // 3. INDICADOR DE PRECISIÓN PROGRESIVA
   // =========================================================
-  function actualizarPrecision(mode, irpfConfigured, isPagasKnown, hasExtraRefinement) {
+  function actualizarPrecision(
+    mode,
+    irpfConfigured,
+    isPagasKnown,
+    hasExtraRefinement,
+  ) {
     let level = 1;
-    let label = 'Baja (estimación rápida)';
-    let tip = 'Indica si tienes 12 o 14 pagas y tu IRPF (exacto o Modelo 145) para afinar el cálculo.';
-    let tone = 'lvl-1';
+    let label = "Baja (estimación rápida)";
+    let tip =
+      "Indica si tienes 12 o 14 pagas y tu IRPF (exacto o Modelo 145) para afinar el cálculo.";
+    let tone = "lvl-1";
 
-    if (mode === 'bruto') {
+    if (mode === "bruto") {
       level = irpfConfigured ? 4 : 3;
-      label = level === 4 ? 'Muy alta' : 'Alta';
+      label = level === 4 ? "Muy alta" : "Alta";
       tip =
         level === 4
-          ? 'Usando salario bruto real e IRPF configurado.'
-          : 'Con salario bruto la base ya es sólida; configura el IRPF o Modelo 145 para clavar el neto.';
-      tone = level === 4 ? 'lvl-4' : 'lvl-3';
+          ? "Usando salario bruto real e IRPF configurado."
+          : "Con salario bruto la base ya es sólida; configura el IRPF o Modelo 145 para clavar el neto.";
+      tone = level === 4 ? "lvl-4" : "lvl-3";
     } else {
       if (irpfConfigured && isPagasKnown && hasExtraRefinement) {
         level = 4;
-        label = 'Muy alta';
-        tip = 'Reconstrucción con neto, pagas, IRPF configurado y ajustes adicionales.';
-        tone = 'lvl-4';
+        label = "Muy alta";
+        tip =
+          "Reconstrucción con neto, pagas, IRPF configurado y ajustes adicionales.";
+        tone = "lvl-4";
       } else if (irpfConfigured && isPagasKnown) {
         level = 3;
-        label = 'Alta';
-        tip = 'Buena precisión; puedes ajustar Seguridad Social, vacaciones disfrutadas o complementos.';
-        tone = 'lvl-3';
+        label = "Alta";
+        tip =
+          "Buena precisión; puedes ajustar Seguridad Social, vacaciones disfrutadas o complementos.";
+        tone = "lvl-3";
       } else if (isPagasKnown) {
         level = 2;
-        label = 'Media';
-        tip = 'Abre "Afinar precisión" para poner tu % de IRPF o rellenar el Modelo 145 y subir a Alta.';
-        tone = 'lvl-2';
+        label = "Media";
+        tip =
+          'Abre "Afinar precisión" para poner tu % de IRPF o rellenar el Modelo 145 y subir a Alta.';
+        tone = "lvl-2";
       }
     }
 
-    const box = document.getElementById('precision-box');
+    const box = document.getElementById("precision-box");
     box.className = `precision-box ${tone}`;
-    document.getElementById('precision-label').textContent = label;
-    document.getElementById('precision-score').textContent = `${level}/4`;
-    document.getElementById('precision-tip').textContent = tip;
+    document.getElementById("precision-label").textContent = label;
+    document.getElementById("precision-score").textContent = `${level}/4`;
+    document.getElementById("precision-tip").textContent = tip;
 
-    document.querySelectorAll('#precision-bars span').forEach((bar, idx) => {
-      bar.classList.toggle('filled', idx < level);
+    document.querySelectorAll("#precision-bars span").forEach((bar, idx) => {
+      bar.classList.toggle("filled", idx < level);
     });
   }
 
@@ -336,8 +377,8 @@
   // 4. CÁLCULO PRINCIPAL
   // =========================================================
   function calcular() {
-    const errorEl = document.getElementById('form-error');
-    errorEl.textContent = '';
+    const errorEl = document.getElementById("form-error");
+    errorEl.textContent = "";
 
     const mode = salaryModeIn.value;
     const numPagas = parseInt(numPagasIn.value, 10) || 12;
@@ -346,17 +387,24 @@
     const bajaStr = bajaIn.value;
     const salarioIntroducido = parseFloat(salaryInput.value);
 
-    preavisoWrap.hidden = tipo !== 'baja_voluntaria';
+    preavisoWrap.hidden = tipo !== "baja_voluntaria";
 
-    if (!altaStr || !bajaStr || isNaN(salarioIntroducido) || salarioIntroducido <= 0) {
-      errorEl.textContent = 'Introduce fechas válidas y un importe salarial positivo.';
+    if (
+      !altaStr ||
+      !bajaStr ||
+      isNaN(salarioIntroducido) ||
+      salarioIntroducido <= 0
+    ) {
+      errorEl.textContent =
+        "Introduce fechas válidas y un importe salarial positivo.";
       return;
     }
 
     const alta = parseLocalDate(altaStr);
     const baja = parseLocalDate(bajaStr);
     if (baja < alta) {
-      errorEl.textContent = 'La fecha de baja no puede ser anterior a la fecha de inicio.';
+      errorEl.textContent =
+        "La fecha de baja no puede ser anterior a la fecha de inicio.";
       return;
     }
 
@@ -365,22 +413,23 @@
     const m145 = getM145Config();
 
     const irpfRaw = irpfManualIn.value.trim();
-    const useExactIrpf = irpfMode === 'exacto' && irpfRaw !== '' && !isNaN(parseFloat(irpfRaw));
+    const useExactIrpf =
+      irpfMode === "exacto" && irpfRaw !== "" && !isNaN(parseFloat(irpfRaw));
     const manualIrpfRate = useExactIrpf
       ? Math.min(0.47, Math.max(0, parseFloat(irpfRaw) / 100))
       : null;
 
     // Perfil base si está en modo exacto con casilla vacía
     const activeM145 =
-      irpfMode === 'm145'
+      irpfMode === "m145"
         ? m145
         : {
             situacion: 3,
             hijos: 0,
             menores3: 0,
             porEntero: false,
-            edad: 'menor65',
-            discapacidad: 'ninguna',
+            edad: "menor65",
+            discapacidad: "ninguna",
             ascendientes: 0,
             temporalCorto: false,
             movilidadGeo: false,
@@ -390,31 +439,40 @@
     const vacDisfrutadas = Math.max(0, parseFloat(vacDisfrutadasIn.value) || 0);
     const diasMesRaw = diasMesIn.value.trim();
     const devengoExtras = devengoExtrasIn.value;
-    const complementosMensuales = Math.max(0, parseFloat(complementosIn.value) || 0);
+    const complementosMensuales = Math.max(
+      0,
+      parseFloat(complementosIn.value) || 0,
+    );
     const diasPreaviso =
-      tipo === 'baja_voluntaria' ? Math.max(0, parseFloat(diasPreavisoIn.value) || 0) : 0;
+      tipo === "baja_voluntaria"
+        ? Math.max(0, parseFloat(diasPreavisoIn.value) || 0)
+        : 0;
 
     // 1. Bruto mensual por paga e IRPF aplicado
     let brutoPaga;
     let irpfAplicado;
 
-    if (mode === 'neto') {
+    if (mode === "neto") {
       const res = solveGrossFromNet(
         salarioIntroducido,
         numPagas,
         ssCfg,
         manualIrpfRate,
-        activeM145
+        activeM145,
       );
       brutoPaga = res.grossPay;
       irpfAplicado = res.irpfRate;
-      document.getElementById('meta-bruto-label').textContent = 'Bruto mensual reconstruido';
+      document.getElementById("meta-bruto-label").textContent =
+        "Bruto mensual reconstruido";
     } else {
       brutoPaga = salarioIntroducido;
       const annualBase = brutoPaga * numPagas + complementosMensuales * 12;
       irpfAplicado =
-        manualIrpfRate !== null ? manualIrpfRate : calcIrpfM145(annualBase, ssCfg, activeM145);
-      document.getElementById('meta-bruto-label').textContent = 'Bruto mensual introducido';
+        manualIrpfRate !== null
+          ? manualIrpfRate
+          : calcIrpfM145(annualBase, ssCfg, activeM145);
+      document.getElementById("meta-bruto-label").textContent =
+        "Bruto mensual introducido";
     }
 
     const salarioAnual = brutoPaga * numPagas + complementosMensuales * 12;
@@ -423,7 +481,9 @@
 
     // 2. Salario del último mes
     const diasMes =
-      diasMesRaw !== '' ? Math.max(0, parseFloat(diasMesRaw)) : Math.min(baja.getDate(), 30);
+      diasMesRaw !== ""
+        ? Math.max(0, parseFloat(diasMesRaw))
+        : Math.min(baja.getDate(), 30);
     const importeMesBruto = (brutoMesConComplementos / 30) * diasMes;
 
     // 3. Vacaciones no disfrutadas
@@ -437,7 +497,7 @@
     // 4. Pagas extra pendientes (14 pagas)
     let importeExtrasBruto = 0;
     if (numPagas === 14) {
-      if (devengoExtras === 'anual') {
+      if (devengoExtras === "anual") {
         const iniNav = new Date(baja.getFullYear(), 0, 1);
         const iniVer =
           baja.getMonth() >= 6
@@ -453,32 +513,38 @@
           baja.getMonth() < 6
             ? new Date(baja.getFullYear(), 0, 1)
             : new Date(baja.getFullYear(), 6, 1);
-        const inicioDevengoExtra = alta > inicioSemestre ? alta : inicioSemestre;
+        const inicioDevengoExtra =
+          alta > inicioSemestre ? alta : inicioSemestre;
         const diasSemestre = diasEntre(inicioDevengoExtra, baja);
-        importeExtrasBruto = (Math.min(diasSemestre, 182.5) / 182.5) * brutoPaga;
+        importeExtrasBruto =
+          (Math.min(diasSemestre, 182.5) / 182.5) * brutoPaga;
       }
     }
 
     // 5. Descuento preaviso incumplido
     const descuentoPreaviso = diasPreaviso * salarioDiario;
-    document.getElementById('row-preaviso').hidden = descuentoPreaviso <= 0;
-    document.getElementById('res-preaviso').textContent = `-${eur.format(descuentoPreaviso)}`;
+    document.getElementById("row-preaviso").hidden = descuentoPreaviso <= 0;
+    document.getElementById("res-preaviso").textContent =
+      `-${eur.format(descuentoPreaviso)}`;
 
     const finiquitoBruto = Math.max(
       0,
-      importeMesBruto + importeVacBruto + importeExtrasBruto - descuentoPreaviso
+      importeMesBruto +
+        importeVacBruto +
+        importeExtrasBruto -
+        descuentoPreaviso,
     );
 
     const baseSsMesProporcional = Math.min(
       importeMesBruto * (numPagas / 12),
-      (ssCfg.topeMensual / 30) * diasMes
+      (ssCfg.topeMensual / 30) * diasMes,
     );
     const ssSobreMes = baseSsMesProporcional * ssCfg.rate;
     const ssSobreVac = importeVacBruto * ssCfg.rate;
     const irpfSobreFiniquito = finiquitoBruto * irpfAplicado;
     const deduccionesFiniquito = Math.min(
       finiquitoBruto,
-      ssSobreMes + ssSobreVac + irpfSobreFiniquito
+      ssSobreMes + ssSobreVac + irpfSobreFiniquito,
     );
     const finiquitoNeto = Math.max(0, finiquitoBruto - deduccionesFiniquito);
 
@@ -486,19 +552,25 @@
     const diasIndemnizacion = calcularDiasIndemnizacion(tipo, alta, baja);
     const indemnizacionBruto = diasIndemnizacion * salarioDiario;
     let indemnizacionNeto = indemnizacionBruto;
-    let indemTaxText = 'No aplica en baja voluntaria';
+    let indemTaxText = "No aplica en baja voluntaria";
 
-    if (tipo === 'improcedente' || tipo === 'objetivo') {
+    if (tipo === "improcedente" || tipo === "objetivo") {
       const exento = Math.min(indemnizacionBruto, 180000);
       const exceso = Math.max(0, indemnizacionBruto - 180000);
       indemnizacionNeto = exento + exceso * (1 - irpfAplicado);
       indemTaxText =
         exceso > 0
-          ? 'Exenta hasta 180.000 € (exceso tributa IRPF)'
-          : 'Exenta de IRPF* (en conciliación/juzgado)';
-    } else if (tipo === 'fin_temporal') {
+          ? "Exenta hasta 180.000 € (exceso tributa IRPF)"
+          : "Exenta de IRPF* (en conciliación/juzgado)";
+    } else if (tipo === "fin_temporal") {
       indemnizacionNeto = indemnizacionBruto * (1 - irpfAplicado);
-      indemTaxText = 'Tributa en IRPF (sin cotización SS)';
+      indemTaxText = "Tributa en IRPF (sin cotización SS)";
+    } else if (tipo === "disciplinario") {
+      indemTaxText =
+        "0 € si es procedente (33/45 días si se impugna y declara improcedente)";
+    } else if (tipo === "periodo_prueba") {
+      indemTaxText =
+        "Sin indemnización legal en periodo de prueba (sí finiquito completo)";
     }
 
     const totalBruto = finiquitoBruto + indemnizacionBruto;
@@ -509,59 +581,89 @@
     const mesesResto = meses % 12;
 
     // 7. Precisión
-    const irpfConfigured = useExactIrpf || irpfMode === 'm145';
+    const irpfConfigured = useExactIrpf || irpfMode === "m145";
     const hasExtraRefinement =
-      ssCfg.isCustom || vacDisfrutadas > 0 || diasMesRaw !== '' || complementosMensuales > 0;
-    actualizarPrecision(mode, irpfConfigured, !pagasUnknown, hasExtraRefinement);
+      ssCfg.isCustom ||
+      vacDisfrutadas > 0 ||
+      diasMesRaw !== "" ||
+      complementosMensuales > 0;
+    actualizarPrecision(
+      mode,
+      irpfConfigured,
+      !pagasUnknown,
+      hasExtraRefinement,
+    );
 
     // 8. Barra proporcional
-    const sumaPositiva =
-      Math.max(0.01, importeMesBruto + importeVacBruto + importeExtrasBruto + indemnizacionBruto);
-    document.getElementById('seg-mes').style.width = `${(importeMesBruto / sumaPositiva) * 100}%`;
-    document.getElementById('seg-vac').style.width = `${(importeVacBruto / sumaPositiva) * 100}%`;
-    document.getElementById('seg-ext').style.width = `${(importeExtrasBruto / sumaPositiva) * 100}%`;
-    document.getElementById('seg-ind').style.width = `${(indemnizacionBruto / sumaPositiva) * 100}%`;
+    const sumaPositiva = Math.max(
+      0.01,
+      importeMesBruto +
+        importeVacBruto +
+        importeExtrasBruto +
+        indemnizacionBruto,
+    );
+    document.getElementById("seg-mes").style.width =
+      `${(importeMesBruto / sumaPositiva) * 100}%`;
+    document.getElementById("seg-vac").style.width =
+      `${(importeVacBruto / sumaPositiva) * 100}%`;
+    document.getElementById("seg-ext").style.width =
+      `${(importeExtrasBruto / sumaPositiva) * 100}%`;
+    document.getElementById("seg-ind").style.width =
+      `${(indemnizacionBruto / sumaPositiva) * 100}%`;
 
     // 9. Pintar ticket
-    document.getElementById('res-total-neto').textContent = eur.format(totalNeto);
-    document.getElementById('res-total-bruto').textContent = eur.format(totalBruto);
-    document.getElementById('res-antiguedad').textContent =
+    document.getElementById("res-total-neto").textContent =
+      eur.format(totalNeto);
+    document.getElementById("res-total-bruto").textContent =
+      eur.format(totalBruto);
+    document.getElementById("res-antiguedad").textContent =
       `Antigüedad computada: ${anios} año(s) y ${mesesResto} mes(es)`;
 
-    document.getElementById('res-salario-mes').textContent = eur.format(importeMesBruto);
-    document.getElementById('res-vac-dias').textContent = vacPendientes.toFixed(1);
-    document.getElementById('res-vacaciones').textContent = eur.format(importeVacBruto);
-    document.getElementById('res-pagas-extra').textContent = eur.format(importeExtrasBruto);
-    document.getElementById('res-finiquito-bruto').textContent = eur.format(finiquitoBruto);
-    document.getElementById('res-finiquito-deduc').textContent = `-${eur.format(deduccionesFiniquito)}`;
-    document.getElementById('res-finiquito-neto').textContent = eur.format(finiquitoNeto);
+    document.getElementById("res-salario-mes").textContent =
+      eur.format(importeMesBruto);
+    document.getElementById("res-vac-dias").textContent =
+      vacPendientes.toFixed(1);
+    document.getElementById("res-vacaciones").textContent =
+      eur.format(importeVacBruto);
+    document.getElementById("res-pagas-extra").textContent =
+      eur.format(importeExtrasBruto);
+    document.getElementById("res-finiquito-bruto").textContent =
+      eur.format(finiquitoBruto);
+    document.getElementById("res-finiquito-deduc").textContent =
+      `-${eur.format(deduccionesFiniquito)}`;
+    document.getElementById("res-finiquito-neto").textContent =
+      eur.format(finiquitoNeto);
 
-    document.getElementById('res-indem-dias').textContent = diasIndemnizacion.toFixed(1);
-    document.getElementById('res-indem-tax').textContent = indemTaxText;
-    document.getElementById('res-indemnizacion-neto').textContent = eur.format(indemnizacionNeto);
+    document.getElementById("res-indem-dias").textContent =
+      diasIndemnizacion.toFixed(1);
+    document.getElementById("res-indem-tax").textContent = indemTaxText;
+    document.getElementById("res-indemnizacion-neto").textContent =
+      eur.format(indemnizacionNeto);
 
-    document.getElementById('res-bruto-mes').textContent = eur.format(brutoPaga);
-    document.getElementById('res-anual').textContent = eur.format(salarioAnual);
-    document.getElementById('res-diario').textContent = `${eur.format(salarioDiario)}/día`;
+    document.getElementById("res-bruto-mes").textContent =
+      eur.format(brutoPaga);
+    document.getElementById("res-anual").textContent = eur.format(salarioAnual);
+    document.getElementById("res-diario").textContent =
+      `${eur.format(salarioDiario)}/día`;
 
     const irpfSourceTag = useExactIrpf
-      ? 'nómina'
-      : irpfMode === 'm145'
-      ? `Mod. 145 · Sit. ${m145.situacion}`
-      : 'est.';
-    document.getElementById('res-irpf-usado').textContent =
+      ? "nómina"
+      : irpfMode === "m145"
+        ? `Mod. 145 · Sit. ${m145.situacion}`
+        : "est.";
+    document.getElementById("res-irpf-usado").textContent =
       `${(irpfAplicado * 100).toFixed(1)}% (${irpfSourceTag})`;
-    document.getElementById('res-ss-usado').textContent = `${ssCfg.pct.toFixed(2)}%`;
+    document.getElementById("res-ss-usado").textContent =
+      `${ssCfg.pct.toFixed(2)}%`;
 
-    document.getElementById('irpf-auto-hint').textContent = useExactIrpf
-      ? 'Aplicando tu porcentaje exacto de nómina.'
+    document.getElementById("irpf-auto-hint").textContent = useExactIrpf
+      ? "Aplicando tu porcentaje exacto de nómina."
       : `Estimado automáticamente: ${(irpfAplicado * 100).toFixed(1)}% (cambia a "Modelo 145" para ajustarlo).`;
 
-    const printMeta = document.getElementById('print-summary-meta');
+    const printMeta = document.getElementById("print-summary-meta");
     if (printMeta) {
-      const modoTexto = mode === 'neto' ? 'Neto mensual' : 'Bruto mensual';
-      printMeta.textContent =
-        `Fecha: ${new Date().toLocaleDateString('es-ES')} · ${modoTexto}: ${eur.format(salarioIntroducido)} (${numPagas} pagas) · IRPF: ${(irpfAplicado * 100).toFixed(1)}% · SS: ${ssCfg.pct.toFixed(2)}%`;
+      const modoTexto = mode === "neto" ? "Neto mensual" : "Bruto mensual";
+      printMeta.textContent = `Fecha: ${new Date().toLocaleDateString("es-ES")} · ${modoTexto}: ${eur.format(salarioIntroducido)} (${numPagas} pagas) · IRPF: ${(irpfAplicado * 100).toFixed(1)}% · SS: ${ssCfg.pct.toFixed(2)}%`;
     }
   }
 
@@ -570,32 +672,32 @@
   // =========================================================
   function setSalaryMode(mode) {
     salaryModeIn.value = mode;
-    document.querySelectorAll('[data-salary-mode]').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.salaryMode === mode);
+    document.querySelectorAll("[data-salary-mode]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.salaryMode === mode);
     });
-    if (mode === 'neto') {
-      salaryLabel.textContent = 'Ingreso mensual habitual en tu cuenta (€)';
+    if (mode === "neto") {
+      salaryLabel.textContent = "Ingreso mensual habitual en tu cuenta (€)";
       salaryHelp.textContent =
-        'Pon lo que recibes un mes normal (sin contar si un mes cobraste paga extra).';
+        "Pon lo que recibes un mes normal (sin contar si un mes cobraste paga extra).";
     } else {
-      salaryLabel.textContent = 'Salario bruto mensual (€)';
+      salaryLabel.textContent = "Salario bruto mensual (€)";
       salaryHelp.textContent =
-        'Importe bruto de una nómina ordinaria (sin incluir las extras si cobras 14 pagas).';
+        "Importe bruto de una nómina ordinaria (sin incluir las extras si cobras 14 pagas).";
     }
     calcular();
   }
 
-  document.querySelectorAll('[data-salary-mode]').forEach((btn) => {
-    btn.addEventListener('click', () => setSalaryMode(btn.dataset.salaryMode));
+  document.querySelectorAll("[data-salary-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => setSalaryMode(btn.dataset.salaryMode));
   });
 
   function setPagasOption(val) {
-    document.querySelectorAll('[data-pagas]').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.pagas === val);
+    document.querySelectorAll("[data-pagas]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.pagas === val);
     });
-    if (val === 'unknown') {
+    if (val === "unknown") {
       pagasUnknown = true;
-      numPagasIn.value = '12';
+      numPagasIn.value = "12";
       pagasHint.hidden = false;
     } else {
       pagasUnknown = false;
@@ -605,23 +707,23 @@
     calcular();
   }
 
-  document.querySelectorAll('[data-pagas]').forEach((btn) => {
-    btn.addEventListener('click', () => setPagasOption(btn.dataset.pagas));
+  document.querySelectorAll("[data-pagas]").forEach((btn) => {
+    btn.addEventListener("click", () => setPagasOption(btn.dataset.pagas));
   });
 
   // Switch IRPF: % exacto vs Modelo 145
   function setIrpfMode(mode) {
     irpfModeIn.value = mode;
-    document.querySelectorAll('[data-irpf-mode]').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.irpfMode === mode);
+    document.querySelectorAll("[data-irpf-mode]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.irpfMode === mode);
     });
-    irpfExactBox.hidden = mode !== 'exacto';
-    irpfM145Box.hidden = mode !== 'm145';
+    irpfExactBox.hidden = mode !== "exacto";
+    irpfM145Box.hidden = mode !== "m145";
     calcular();
   }
 
-  document.querySelectorAll('[data-irpf-mode]').forEach((btn) => {
-    btn.addEventListener('click', () => setIrpfMode(btn.dataset.irpfMode));
+  document.querySelectorAll("[data-irpf-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => setIrpfMode(btn.dataset.irpfMode));
   });
 
   // Modelo 145: Situación familiar e hijos dinámicos
@@ -635,7 +737,7 @@
       btnHijo0.disabled = true;
       if (hijos < 1) {
         hijos = 1;
-        m145HijosIn.value = '1';
+        m145HijosIn.value = "1";
       }
       m145Sit1Note.hidden = false;
     } else {
@@ -643,11 +745,17 @@
       m145Sit1Note.hidden = true;
     }
 
-    document.querySelectorAll('[data-m145-sit]').forEach((btn) => {
-      btn.classList.toggle('is-active', parseInt(btn.dataset.m145Sit, 10) === sit);
+    document.querySelectorAll("[data-m145-sit]").forEach((btn) => {
+      btn.classList.toggle(
+        "is-active",
+        parseInt(btn.dataset.m145Sit, 10) === sit,
+      );
     });
-    document.querySelectorAll('[data-m145-hijos]').forEach((btn) => {
-      btn.classList.toggle('is-active', parseInt(btn.dataset.m145Hijos, 10) === hijos);
+    document.querySelectorAll("[data-m145-hijos]").forEach((btn) => {
+      btn.classList.toggle(
+        "is-active",
+        parseInt(btn.dataset.m145Hijos, 10) === hijos,
+      );
     });
 
     m145HijosExtras.hidden = hijos === 0;
@@ -662,16 +770,16 @@
     }
   }
 
-  document.querySelectorAll('[data-m145-sit]').forEach((btn) => {
-    btn.addEventListener('click', () => {
+  document.querySelectorAll("[data-m145-sit]").forEach((btn) => {
+    btn.addEventListener("click", () => {
       m145SitIn.value = btn.dataset.m145Sit;
       syncM145UI();
       calcular();
     });
   });
 
-  document.querySelectorAll('[data-m145-hijos]').forEach((btn) => {
-    btn.addEventListener('click', () => {
+  document.querySelectorAll("[data-m145-hijos]").forEach((btn) => {
+    btn.addEventListener("click", () => {
       if (btn.disabled) return;
       m145HijosIn.value = btn.dataset.m145Hijos;
       syncM145UI();
@@ -682,19 +790,19 @@
   // Switch Seguridad Social: Por contrato vs % exacto
   function setSsMode(mode) {
     ssModeIn.value = mode;
-    document.querySelectorAll('[data-ss-mode]').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.ssMode === mode);
+    document.querySelectorAll("[data-ss-mode]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.ssMode === mode);
     });
-    ssPerfilBox.hidden = mode !== 'perfil';
-    ssExactBox.hidden = mode !== 'exacto';
+    ssPerfilBox.hidden = mode !== "perfil";
+    ssExactBox.hidden = mode !== "exacto";
     calcular();
   }
 
-  document.querySelectorAll('[data-ss-mode]').forEach((btn) => {
-    btn.addEventListener('click', () => setSsMode(btn.dataset.ssMode));
+  document.querySelectorAll("[data-ss-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => setSsMode(btn.dataset.ssMode));
   });
 
-  ssPerfilIn.addEventListener('change', () => {
+  ssPerfilIn.addEventListener("change", () => {
     const p = SS_PRESETS[ssPerfilIn.value];
     if (p) {
       ssCcIn.value = p.cc.toFixed(2);
@@ -708,16 +816,19 @@
   });
 
   // Modo Asistente paso a paso
-  const steps = Array.from(document.querySelectorAll('.calc-step'));
-  const wizPrev = document.getElementById('wiz-prev');
-  const wizNext = document.getElementById('wiz-next');
-  const stepLabel = document.getElementById('wizard-step-label');
-  const stepPct = document.getElementById('wizard-step-pct');
-  const barFill = document.getElementById('wizard-bar-fill');
+  const steps = Array.from(document.querySelectorAll(".calc-step"));
+  const wizPrev = document.getElementById("wiz-prev");
+  const wizNext = document.getElementById("wiz-next");
+  const stepLabel = document.getElementById("wizard-step-label");
+  const stepPct = document.getElementById("wizard-step-pct");
+  const barFill = document.getElementById("wizard-bar-fill");
 
   function renderWizardStep() {
     steps.forEach((el) => {
-      el.classList.toggle('active-step', parseInt(el.dataset.step, 10) === currentStep);
+      el.classList.toggle(
+        "active-step",
+        parseInt(el.dataset.step, 10) === currentStep,
+      );
     });
     const activeEl = steps[currentStep - 1];
     const pct = Math.round((currentStep / totalSteps) * 100);
@@ -725,111 +836,126 @@
     stepPct.textContent = `${pct}%`;
     barFill.style.width = `${pct}%`;
     wizPrev.disabled = currentStep === 1;
-    wizNext.textContent = currentStep === totalSteps ? 'Ver resumen final ✓' : 'Siguiente →';
+    wizNext.textContent =
+      currentStep === totalSteps ? "Ver resumen final ✓" : "Siguiente →";
     if (currentStep === 4) precisePanel.open = true;
   }
 
-  document.querySelectorAll('.mode-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.mode-btn').forEach((b) =>
-        b.classList.toggle('is-active', b === btn)
-      );
-      if (btn.dataset.view === 'wizard') {
-        form.classList.add('is-wizard');
+  document.querySelectorAll(".mode-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document
+        .querySelectorAll(".mode-btn")
+        .forEach((b) => b.classList.toggle("is-active", b === btn));
+      if (btn.dataset.view === "wizard") {
+        form.classList.add("is-wizard");
         currentStep = 1;
         renderWizardStep();
       } else {
-        form.classList.remove('is-wizard');
+        form.classList.remove("is-wizard");
         precisePanel.open = false;
       }
     });
   });
 
-  wizPrev.addEventListener('click', () => {
+  wizPrev.addEventListener("click", () => {
     if (currentStep > 1) {
       currentStep -= 1;
       renderWizardStep();
     }
   });
 
-  wizNext.addEventListener('click', () => {
+  wizNext.addEventListener("click", () => {
     if (currentStep < totalSteps) {
       currentStep += 1;
       renderWizardStep();
     } else {
-      document.querySelector('.result-card').scrollIntoView({ behavior: 'smooth' });
+      document
+        .querySelector(".result-card")
+        .scrollIntoView({ behavior: "smooth" });
     }
   });
 
   // =========================================================
   // 6. PDF Y ENLACE COMPARTIBLE
   // =========================================================
-  document.getElementById('btn-print-pdf').addEventListener('click', () => window.print());
+  document
+    .getElementById("btn-print-pdf")
+    .addEventListener("click", () => window.print());
 
-  document.getElementById('btn-share-link').addEventListener('click', async () => {
-    const params = new URLSearchParams({
-      m: salaryModeIn.value,
-      s: salaryInput.value,
-      p: pagasUnknown ? 'unknown' : numPagasIn.value,
-      t: tipoSelect.value,
-      a: altaIn.value,
-      b: bajaIn.value,
-      im: irpfModeIn.value,
-      sm: ssModeIn.value,
+  document
+    .getElementById("btn-share-link")
+    .addEventListener("click", async () => {
+      const params = new URLSearchParams({
+        m: salaryModeIn.value,
+        s: salaryInput.value,
+        p: pagasUnknown ? "unknown" : numPagasIn.value,
+        t: tipoSelect.value,
+        a: altaIn.value,
+        b: bajaIn.value,
+        im: irpfModeIn.value,
+        sm: ssModeIn.value,
+      });
+      if (irpfModeIn.value === "exacto" && irpfManualIn.value.trim() !== "") {
+        params.set("i", irpfManualIn.value.trim());
+      } else if (irpfModeIn.value === "m145") {
+        params.set("sit", m145SitIn.value);
+        params.set("h", m145HijosIn.value);
+        if (parseInt(m145Menores3In.value, 10) > 0)
+          params.set("m3", m145Menores3In.value);
+      }
+      if (ssModeIn.value === "exacto") {
+        params.set("ss", ssManualIn.value);
+      } else {
+        params.set("sp", ssPerfilIn.value);
+      }
+      if (parseFloat(vacDisfrutadasIn.value) > 0)
+        params.set("v", vacDisfrutadasIn.value);
+
+      const url = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+      const fb = document.getElementById("share-feedback");
+      try {
+        await navigator.clipboard.writeText(url);
+        fb.textContent =
+          "Enlace copiado con tus datos (sin guardar nada en el servidor).";
+        setTimeout(() => {
+          fb.textContent = "";
+        }, 3500);
+      } catch {
+        fb.textContent = url;
+      }
     });
-    if (irpfModeIn.value === 'exacto' && irpfManualIn.value.trim() !== '') {
-      params.set('i', irpfManualIn.value.trim());
-    } else if (irpfModeIn.value === 'm145') {
-      params.set('sit', m145SitIn.value);
-      params.set('h', m145HijosIn.value);
-      if (parseInt(m145Menores3In.value, 10) > 0) params.set('m3', m145Menores3In.value);
-    }
-    if (ssModeIn.value === 'exacto') {
-      params.set('ss', ssManualIn.value);
-    } else {
-      params.set('sp', ssPerfilIn.value);
-    }
-    if (parseFloat(vacDisfrutadasIn.value) > 0) params.set('v', vacDisfrutadasIn.value);
-
-    const url = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
-    const fb = document.getElementById('share-feedback');
-    try {
-      await navigator.clipboard.writeText(url);
-      fb.textContent = 'Enlace copiado con tus datos (sin guardar nada en el servidor).';
-      setTimeout(() => { fb.textContent = ''; }, 3500);
-    } catch {
-      fb.textContent = url;
-    }
-  });
 
   function loadFromQuery() {
     const q = new URLSearchParams(window.location.search);
-    if (q.get('m') === 'neto' || q.get('m') === 'bruto') setSalaryMode(q.get('m'));
-    if (q.has('s')) salaryInput.value = q.get('s');
-    if (q.has('p')) setPagasOption(q.get('p'));
-    if (q.has('t')) tipoSelect.value = q.get('t');
-    if (q.has('a')) altaIn.value = q.get('a');
-    if (q.has('b')) bajaIn.value = q.get('b');
-    if (q.get('im') === 'm145' || q.get('im') === 'exacto') setIrpfMode(q.get('im'));
-    if (q.has('i')) irpfManualIn.value = q.get('i');
-    if (q.has('sit')) m145SitIn.value = q.get('sit');
-    if (q.has('h')) m145HijosIn.value = q.get('h');
-    if (q.has('m3')) m145Menores3In.value = q.get('m3');
-    if (q.get('sm') === 'exacto' || q.get('sm') === 'perfil') setSsMode(q.get('sm'));
-    if (q.has('ss')) ssManualIn.value = q.get('ss');
-    if (q.has('sp') && SS_PRESETS[q.get('sp')]) {
-      ssPerfilIn.value = q.get('sp');
-      ssPerfilIn.dispatchEvent(new Event('change'));
+    if (q.get("m") === "neto" || q.get("m") === "bruto")
+      setSalaryMode(q.get("m"));
+    if (q.has("s")) salaryInput.value = q.get("s");
+    if (q.has("p")) setPagasOption(q.get("p"));
+    if (q.has("t")) tipoSelect.value = q.get("t");
+    if (q.has("a")) altaIn.value = q.get("a");
+    if (q.has("b")) bajaIn.value = q.get("b");
+    if (q.get("im") === "m145" || q.get("im") === "exacto")
+      setIrpfMode(q.get("im"));
+    if (q.has("i")) irpfManualIn.value = q.get("i");
+    if (q.has("sit")) m145SitIn.value = q.get("sit");
+    if (q.has("h")) m145HijosIn.value = q.get("h");
+    if (q.has("m3")) m145Menores3In.value = q.get("m3");
+    if (q.get("sm") === "exacto" || q.get("sm") === "perfil")
+      setSsMode(q.get("sm"));
+    if (q.has("ss")) ssManualIn.value = q.get("ss");
+    if (q.has("sp") && SS_PRESETS[q.get("sp")]) {
+      ssPerfilIn.value = q.get("sp");
+      ssPerfilIn.dispatchEvent(new Event("change"));
     }
-    if (q.has('v')) vacDisfrutadasIn.value = q.get('v');
+    if (q.has("v")) vacDisfrutadasIn.value = q.get("v");
   }
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
     calcular();
   });
-  form.addEventListener('input', calcular);
-  form.addEventListener('change', calcular);
+  form.addEventListener("input", calcular);
+  form.addEventListener("change", calcular);
 
   loadFromQuery();
   syncM145UI();
