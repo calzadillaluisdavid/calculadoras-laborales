@@ -158,7 +158,7 @@
     return porEntero ? total : total * 0.5;
   }
 
-  function calcIrpfM145(grossAnnual, ssCfg, m145) {
+    function calcIrpfM145(grossAnnual, ssCfg, m145, ejercicio) {
     if (grossAnnual <= 0) return 0;
 
     const umbral = umbralExencionArt81(m145.situacion, m145.hijos);
@@ -166,84 +166,89 @@
       return m145.temporalCorto ? 0.02 : 0;
     }
 
-    // Gastos deducibles (Art. 19 LIRPF)
+    // 1. RNT para reducción Art. 20 LIRPF = Bruto - Cotizaciones SS (antes de otros gastos)
     const ssAnnual = Math.min(grossAnnual, ssCfg.topeMensual * 12) * ssCfg.rate;
+    const rnt = Math.max(0, grossAnnual - ssAnnual);
+
+    // 2. Reducción Art. 20 LIRPF con los dos tramos oficiales
+    let reduccion = 0;
+    if (rnt <= 14852) {
+      reduccion = 7302;
+    } else if (rnt <= 17673.52) {
+      reduccion = 7302 - 1.75 * (rnt - 14852);
+    } else if (rnt <= 19747.5) {
+      reduccion = Math.max(0, 2364.34 - 1.14 * (rnt - 17673.52));
+    }
+
+    // 3. Otros gastos deducibles (Art. 19.2.f LIRPF) restados después del Art. 20
     let gastosOtros = 2000;
     if (m145.movilidadGeo) gastosOtros += 2000;
-    if (m145.discapacidad === "33a64") gastosOtros += 3500;
-    if (m145.discapacidad === "33a64_mov" || m145.discapacidad === "65mas") {
+    if (m145.discapacidad === '33a64') gastosOtros += 3500;
+    if (m145.discapacidad === '33a64_mov' || m145.discapacidad === '65mas') {
       gastosOtros += 7750;
     }
 
-    const rendNeto = Math.max(0, grossAnnual - ssAnnual - gastosOtros);
+    const baseRet = Math.max(0, rnt - gastosOtros - reduccion);
 
-    // Reducción rendimientos del trabajo (Art. 20 LIRPF)
-    let reduccion = 0;
-    if (rendNeto <= 14852) {
-      reduccion = 7302;
-    } else if (rendNeto < 19747.5) {
-      reduccion = Math.max(0, 7302 - 1.4917 * (rendNeto - 14852));
-    }
-
-    const baseRet = Math.max(0, rendNeto - reduccion);
-
-    // Mínimo personal y familiar (Arts. 57–60 LIRPF)
+    // 4. Mínimo personal y familiar (Arts. 57–60 LIRPF)
     let minPersonal = 5550;
-    if (m145.edad === "65a74") minPersonal += 1150;
-    if (m145.edad === "75mas") minPersonal += 2550;
+    if (m145.edad === '65a74') minPersonal += 1150;
+    if (m145.edad === '75mas') minPersonal += 2550;
 
-    if (m145.discapacidad === "33a64") minPersonal += 3000;
-    if (m145.discapacidad === "33a64_mov") minPersonal += 6000;
-    if (m145.discapacidad === "65mas") minPersonal += 12000;
+    if (m145.discapacidad === '33a64') minPersonal += 3000;
+    if (m145.discapacidad === '33a64_mov') minPersonal += 6000;
+    if (m145.discapacidad === '65mas') minPersonal += 12000;
 
-    const minDesc = minimoDescendientes(
-      m145.hijos,
-      m145.menores3,
-      m145.porEntero,
-    );
+    const minDesc = minimoDescendientes(m145.hijos, m145.menores3, m145.porEntero);
     const minAsc = m145.ascendientes * 1150;
     const minTotal = minPersonal + minDesc + minAsc;
 
-    const cuotaBase = Math.max(
-      0,
-      cuotaEscalaIRPF(baseRet) - cuotaEscalaIRPF(minTotal),
-    );
-    // Tope legal Art. 85.3 RIRPF para evitar saltos bruscos sobre el umbral
-    const cuota = Math.min(cuotaBase, 0.43 * (grossAnnual - umbral));
+    let cuotaBase = Math.max(0, cuotaEscalaIRPF(baseRet) - cuotaEscalaIRPF(minTotal));
 
-    let rate = cuota / grossAnnual;
+    // 5. Reducción SMI en retenciones de nómina 2027 (Art. 85.3 RIRPF / RDL 38/2026)
+    if (ejercicio >= 2027) {
+      let reduSmi = 0;
+      if (grossAnnual <= 18004) {
+        reduSmi = 1033.58;
+      } else if (grossAnnual < 23171.89) {
+        reduSmi = Math.max(0, 1033.58 - 0.2 * (grossAnnual - 18004));
+      }
+      cuotaBase = Math.max(0, cuotaBase - reduSmi);
+    }
+
+    // 6. Tope legal del 43% (solo aplicable hasta 35.200 € brutos)
+    const cuota =
+      grossAnnual <= 35200
+        ? Math.min(cuotaBase, 0.43 * (grossAnnual - umbral))
+        : cuotaBase;
+
+    // Truncado oficial a 2 decimales de la AEAT
+    let ratePct = Math.floor((cuota / grossAnnual) * 10000) / 100;
+
     if (m145.hipotecaPre2013 && grossAnnual < 33007.2) {
-      rate = Math.max(0, rate - 0.02);
+      ratePct = Math.max(0, ratePct - 2);
     }
-    if (m145.temporalCorto) {
-      rate = Math.max(rate, 0.02);
+    if (m145.temporalCorto && ratePct < 2) {
+      ratePct = 2;
     }
-    return Math.min(0.45, Math.max(0, rate));
+    return Math.min(47, Math.max(0, ratePct)) / 100;
   }
 
-  function netFromGrossPay(grossPay, numPagas, ssCfg, manualIrpfRate, m145) {
+  function netFromGrossPay(grossPay, numPagas, ssCfg, manualIrpfRate, m145, ejercicio) {
     const annual = grossPay * numPagas;
     const irpfRate =
-      manualIrpfRate !== null
-        ? manualIrpfRate
-        : calcIrpfM145(annual, ssCfg, m145);
+      manualIrpfRate !== null ? manualIrpfRate : calcIrpfM145(annual, ssCfg, m145, ejercicio);
     const ssBaseMonth = Math.min(grossPay * (numPagas / 12), ssCfg.topeMensual);
     const net = grossPay - grossPay * irpfRate - ssBaseMonth * ssCfg.rate;
     return { net, irpfRate };
   }
 
-  function solveGrossFromNet(targetNet, numPagas, ssCfg, manualIrpfRate, m145) {
+  function solveGrossFromNet(targetNet, numPagas, ssCfg, manualIrpfRate, m145, ejercicio) {
     let lo = targetNet;
     let hi = targetNet * 2.5 + 150;
-    for (let i = 0; i < 42; i++) {
+    for (let i = 0; i < 45; i++) {
       const mid = (lo + hi) / 2;
-      const { net } = netFromGrossPay(
-        mid,
-        numPagas,
-        ssCfg,
-        manualIrpfRate,
-        m145,
-      );
+      const { net } = netFromGrossPay(mid, numPagas, ssCfg, manualIrpfRate, m145, ejercicio);
       if (net < targetNet) {
         lo = mid;
       } else {
@@ -251,15 +256,10 @@
       }
     }
     const grossPay = (lo + hi) / 2;
-    const { irpfRate } = netFromGrossPay(
-      grossPay,
-      numPagas,
-      ssCfg,
-      manualIrpfRate,
-      m145,
-    );
+    const { irpfRate } = netFromGrossPay(grossPay, numPagas, ssCfg, manualIrpfRate, m145, ejercicio);
     return { grossPay, irpfRate };
   }
+
 
   // =========================================================
   // 2. FECHAS E INDEMNIZACIÓN
@@ -448,6 +448,12 @@
         ? Math.max(0, parseFloat(diasPreavisoIn.value) || 0)
         : 0;
 
+    const usaPerfil2026 =
+      ssModeIn.value === 'perfil' && ssPerfilIn.value.endsWith('_2026');
+    const ejercicio =
+      usaPerfil2026 || baja.getFullYear() <= 2026 ? 2026 : 2027;
+
+
     // 1. Bruto mensual por paga e IRPF aplicado
     let brutoPaga;
     let irpfAplicado;
@@ -459,6 +465,7 @@
         ssCfg,
         manualIrpfRate,
         activeM145,
+        ejercicio
       );
       brutoPaga = res.grossPay;
       irpfAplicado = res.irpfRate;
@@ -470,7 +477,7 @@
       irpfAplicado =
         manualIrpfRate !== null
           ? manualIrpfRate
-          : calcIrpfM145(annualBase, ssCfg, activeM145);
+          : calcIrpfM145(annualBase, ssCfg, activeM145, ejercicio);
       document.getElementById("meta-bruto-label").textContent =
         "Bruto mensual introducido";
     }
@@ -652,18 +659,18 @@
         ? `Mod. 145 · Sit. ${m145.situacion}`
         : "est.";
     document.getElementById("res-irpf-usado").textContent =
-      `${(irpfAplicado * 100).toFixed(1)}% (${irpfSourceTag})`;
+      `${(irpfAplicado * 100).toFixed(2)}% (${irpfSourceTag})`;
     document.getElementById("res-ss-usado").textContent =
       `${ssCfg.pct.toFixed(2)}%`;
 
     document.getElementById("irpf-auto-hint").textContent = useExactIrpf
       ? "Aplicando tu porcentaje exacto de nómina."
-      : `Estimado automáticamente: ${(irpfAplicado * 100).toFixed(1)}% (cambia a "Modelo 145" para ajustarlo).`;
+      : `Estimado automáticamente: ${(irpfAplicado * 100).toFixed(2)}% (cambia a "Modelo 145" para ajustarlo).`;
 
     const printMeta = document.getElementById("print-summary-meta");
     if (printMeta) {
       const modoTexto = mode === "neto" ? "Neto mensual" : "Bruto mensual";
-      printMeta.textContent = `Fecha: ${new Date().toLocaleDateString("es-ES")} · ${modoTexto}: ${eur.format(salarioIntroducido)} (${numPagas} pagas) · IRPF: ${(irpfAplicado * 100).toFixed(1)}% · SS: ${ssCfg.pct.toFixed(2)}%`;
+      printMeta.textContent = `Fecha: ${new Date().toLocaleDateString("es-ES")} · ${modoTexto}: ${eur.format(salarioIntroducido)} (${numPagas} pagas) · IRPF: ${(irpfAplicado * 100).toFixed(2)}% · SS: ${ssCfg.pct.toFixed(2)}%`;
     }
   }
 

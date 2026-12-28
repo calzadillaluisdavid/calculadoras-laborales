@@ -2,35 +2,40 @@
    ESTILO NEO-FINTECH LEGAL (CLARO, COBALTO & RECIBO OSCURO)
    ========================================================= */
 :root {
-  --bg-canvas: #F6F8FC;
-  --bg-card: #FFFFFF;
-  --bg-input: #F8FAFC;
-  --bg-tint: #EFF6FF;
+  --bg-canvas: #f6f8fc;
+  --bg-card: #ffffff;
+  --bg-input: #f8fafc;
+  --bg-tint: #eff6ff;
 
-  --border-subtle: #E2E8F0;
-  --border-strong: #CBD5E1;
-  --border-accent: #93C5FD;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-accent: #93c5fd;
 
-  --ink: #0F172A;
+  --ink: #0f172a;
   --ink-secondary: #475569;
-  --ink-muted: #64748B;
+  --ink-muted: #64748b;
 
-  --cobalt: #2563EB;
-  --cobalt-dark: #1D4ED8;
-  --indigo: #4338CA;
-  --mint: #2DD4BF;
-  --danger: #DC2626;
+  --cobalt: #2563eb;
+  --cobalt-dark: #1d4ed8;
+  --indigo: #4338ca;
+  --mint: #2dd4bf;
+  --danger: #dc2626;
 
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 12px 32px -12px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+  --shadow-md:
+    0 12px 32px -12px rgba(15, 23, 42, 0.08),
+    0 4px 10px -4px rgba(15, 23, 42, 0.04);
   --shadow-ticket: 0 22px 44px -16px rgba(15, 23, 42, 0.35);
 
   --radius-lg: 20px;
   --radius-md: 12px;
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -52,8 +57,16 @@ body {
   inset: -140px 0 auto 0;
   height: 440px;
   background:
-    radial-gradient(60% 80% at 20% 0%, rgba(37, 99, 235, 0.09) 0%, transparent 70%),
-    radial-gradient(50% 70% at 85% 10%, rgba(79, 70, 229, 0.07) 0%, transparent 70%);
+    radial-gradient(
+      60% 80% at 20% 0%,
+      rgba(37, 99, 235, 0.09) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 70% at 85% 10%,
+      rgba(79, 70, 229, 0.07) 0%,
+      transparent 70%
+    );
   pointer-events: none;
   z-index: -1;
 }
@@ -101,7 +114,7 @@ a {
   height: 32px;
   border-radius: 10px;
   background: linear-gradient(135deg, var(--cobalt), var(--indigo));
-  color: #FFFFFF;
+  color: #ffffff;
   font-weight: 800;
   font-size: 0.95rem;
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
@@ -127,12 +140,14 @@ a {
   color: var(--cobalt-dark) !important;
   border: 1px solid var(--border-accent);
   font-weight: 600;
-  transition: background-color 0.18s ease, color 0.18s ease;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
 }
 
 .nav-cta:hover {
   background: var(--cobalt);
-  color: #FFFFFF !important;
+  color: #ffffff !important;
   border-color: var(--cobalt);
 }
 
@@ -180,7 +195,7 @@ a {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background: linear-gradient(180deg, #FFFFFF 0%, #F9FBFF 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
   position: relative;
   overflow: hidden;
 }
@@ -250,7 +265,10 @@ a {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .hub-card:hover {
@@ -322,7 +340,8 @@ a {
   color: var(--ink-muted);
 }
 
-input, select {
+input,
+select {
   width: 100%;
   padding: 11px 14px;
   border-radius: var(--radius-md);
@@ -332,16 +351,21 @@ input, select {
   font-size: 0.95rem;
   font-family: inherit;
   font-variant-numeric: tabular-nums;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    background-color 0.16s ease;
 }
 
-input:hover, select:hover {
+input:hover,
+select:hover {
   border-color: var(--border-strong);
 }
 
-input:focus, select:focus {
+input:focus,
+select:focus {
   outline: none;
-  background: #FFFFFF;
+  background: #ffffff;
   border-color: var(--cobalt);
   box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
 }
@@ -363,12 +387,15 @@ input:focus, select:focus {
   font-size: 0.94rem;
   cursor: pointer;
   border: none;
-  transition: transform 0.15s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  transition:
+    transform 0.15s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .btn-primary {
   background: linear-gradient(135deg, var(--cobalt), var(--cobalt-dark));
-  color: #FFFFFF;
+  color: #ffffff;
   box-shadow: 0 6px 18px -4px rgba(37, 99, 235, 0.45);
 }
 
@@ -384,8 +411,8 @@ input:focus, select:focus {
 
 /* TARJETA DE RESULTADOS: CONTRASTE FINTECH (STICKY EN ESCRITORIO) */
 .result-card {
-  background: linear-gradient(155deg, #0F172A 0%, #172554 100%);
-  color: #F8FAFC;
+  background: linear-gradient(155deg, #0f172a 0%, #172554 100%);
+  color: #f8fafc;
   border: 1px solid rgba(147, 197, 253, 0.22);
   box-shadow: var(--shadow-ticket);
   display: flex;
@@ -396,7 +423,7 @@ input:focus, select:focus {
 }
 
 .result-card .eyebrow {
-  color: #93C5FD;
+  color: #93c5fd;
 }
 
 .big-total {
@@ -405,7 +432,7 @@ input:focus, select:focus {
   line-height: 1.05;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
-  background: linear-gradient(90deg, #FFFFFF 0%, #99F6E4 100%);
+  background: linear-gradient(90deg, #ffffff 0%, #99f6e4 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -415,7 +442,7 @@ input:focus, select:focus {
   align-self: flex-start;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #BFDBFE;
+  color: #bfdbfe;
   background: rgba(59, 130, 246, 0.18);
   border: 1px solid rgba(147, 197, 253, 0.25);
   padding: 5px 11px;
@@ -436,11 +463,15 @@ input:focus, select:focus {
   align-items: baseline;
   gap: 12px;
   font-size: 0.88rem;
-  color: #CBD5E1;
+  color: #cbd5e1;
+}
+
+.breakdown-row[hidden] {
+  display: none;
 }
 
 .breakdown-row strong {
-  color: #FFFFFF;
+  color: #ffffff;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -448,7 +479,7 @@ input:focus, select:focus {
 .breakdown-row.subtotal {
   padding-top: 12px;
   border-top: 1px dashed rgba(255, 255, 255, 0.18);
-  color: #F8FAFC;
+  color: #f8fafc;
   font-weight: 600;
 }
 
@@ -457,11 +488,11 @@ input:focus, select:focus {
   border-radius: var(--radius-md);
   background: rgba(45, 212, 191, 0.13);
   border: 1px solid rgba(45, 212, 191, 0.35);
-  color: #E2E8F0;
+  color: #e2e8f0;
 }
 
 .breakdown-row.highlight strong {
-  color: #5EEAD4;
+  color: #5eead4;
   font-size: 1rem;
 }
 
@@ -471,14 +502,14 @@ input:focus, select:focus {
   border-radius: var(--radius-md);
   padding: 13px 15px;
   font-size: 0.82rem;
-  color: #CBD5E1;
+  color: #cbd5e1;
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
 .meta-box strong {
-  color: #FFFFFF;
+  color: #ffffff;
   font-variant-numeric: tabular-nums;
 }
 
@@ -486,7 +517,7 @@ input:focus, select:focus {
    NOTA LEGAL, FAQS CON ACORDEÓN Y RELACIONADAS
    ========================================================= */
 .info-card {
-  background: #F8FAFF;
+  background: #f8faff;
   border-left: 4px solid var(--cobalt);
 }
 
@@ -515,11 +546,13 @@ details {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 15px 18px;
-  transition: border-color 0.18s ease, background-color 0.18s ease;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease;
 }
 
 details[open] {
-  background: #FFFFFF;
+  background: #ffffff;
   border-color: var(--border-accent);
 }
 
@@ -568,7 +601,9 @@ details p {
   flex-direction: column;
   gap: 8px;
   padding: 20px;
-  transition: transform 0.18s ease, border-color 0.18s ease;
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease;
 }
 
 .related-card:hover {
@@ -601,7 +636,7 @@ details p {
 }
 
 .disclaimer {
-  background: #FFFFFF;
+  background: #ffffff;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 14px 18px;
@@ -678,11 +713,13 @@ details p {
   padding: 6px 11px;
   border-radius: 7px;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .mode-btn.is-active {
-  background: #FFFFFF;
+  background: #ffffff;
   color: var(--cobalt-dark);
   box-shadow: var(--shadow-sm);
 }
@@ -720,7 +757,7 @@ details p {
 }
 
 .seg-btn.is-active {
-  background: #FFFFFF;
+  background: #ffffff;
   color: var(--cobalt-dark);
   border-color: var(--border-accent);
   box-shadow: 0 2px 6px rgba(37, 99, 235, 0.12);
@@ -744,7 +781,7 @@ details p {
 
 /* Acordeón Afinar precisión */
 .precise-accordion {
-  background: #F8FAFF;
+  background: #f8faff;
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius-md);
   padding: 14px 16px;
@@ -753,7 +790,7 @@ details p {
 .precise-accordion[open] {
   border-style: solid;
   border-color: var(--border-accent);
-  background: #FFFFFF;
+  background: #ffffff;
 }
 
 .precise-accordion summary {
@@ -857,11 +894,11 @@ details p {
   display: flex;
   justify-content: space-between;
   font-size: 0.78rem;
-  color: #CBD5E1;
+  color: #cbd5e1;
 }
 
 .precision-head strong {
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .precision-bars {
@@ -876,25 +913,33 @@ details p {
   background: rgba(255, 255, 255, 0.15);
 }
 
-.lvl-1 .precision-bars span.filled { background: #F59E0B; }
-.lvl-2 .precision-bars span.filled { background: #38BDF8; }
-.lvl-3 .precision-bars span.filled { background: #34D399; }
-.lvl-4 .precision-bars span.filled { background: #2DD4BF; }
+.lvl-1 .precision-bars span.filled {
+  background: #f59e0b;
+}
+.lvl-2 .precision-bars span.filled {
+  background: #38bdf8;
+}
+.lvl-3 .precision-bars span.filled {
+  background: #34d399;
+}
+.lvl-4 .precision-bars span.filled {
+  background: #2dd4bf;
+}
 
 .precision-tip {
   font-size: 0.74rem;
-  color: #94A3B8;
+  color: #94a3b8;
   line-height: 1.4;
 }
 
 .total-subrow {
   font-size: 0.86rem;
-  color: #CBD5E1;
+  color: #cbd5e1;
   margin-top: -8px;
 }
 
 .total-subrow strong {
-  color: #FFFFFF;
+  color: #ffffff;
   font-variant-numeric: tabular-nums;
 }
 
@@ -913,18 +958,32 @@ details p {
   background: rgba(255, 255, 255, 0.1);
 }
 
-.mix-seg { transition: width 0.25s ease; }
-.seg-mes, .dot-mes { background: #60A5FA; }
-.seg-vac, .dot-vac { background: #A78BFA; }
-.seg-ext, .dot-ext { background: #FBBF24; }
-.seg-ind, .dot-ind { background: #2DD4BF; }
+.mix-seg {
+  transition: width 0.25s ease;
+}
+.seg-mes,
+.dot-mes {
+  background: #60a5fa;
+}
+.seg-vac,
+.dot-vac {
+  background: #a78bfa;
+}
+.seg-ext,
+.dot-ext {
+  background: #fbbf24;
+}
+.seg-ind,
+.dot-ind {
+  background: #2dd4bf;
+}
 
 .mix-legend {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   font-size: 0.72rem;
-  color: #CBD5E1;
+  color: #cbd5e1;
 }
 
 .mix-legend span {
@@ -942,23 +1001,23 @@ details p {
 
 .sub-muted {
   font-size: 0.82rem;
-  color: #94A3B8;
+  color: #94a3b8;
 }
 
 .sub-muted strong,
 .discount-row strong {
-  color: #FCA5A5;
+  color: #fca5a5;
 }
 
 .subtotal-net {
-  color: #FFFFFF;
+  color: #ffffff;
   font-weight: 700;
 }
 
 .tax-note {
   display: block;
   font-size: 0.72rem;
-  color: #99F6E4;
+  color: #99f6e4;
   font-weight: 500;
 }
 
@@ -974,7 +1033,7 @@ details p {
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   background: rgba(255, 255, 255, 0.08);
-  color: #FFFFFF;
+  color: #ffffff;
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
@@ -988,7 +1047,7 @@ details p {
 
 .share-feedback {
   font-size: 0.76rem;
-  color: #5EEAD4;
+  color: #5eead4;
   min-height: 1.1em;
   text-align: center;
 }
@@ -1011,8 +1070,8 @@ details p {
    ========================================================= */
 @media print {
   body {
-    background: #FFFFFF !important;
-    color: #0F172A !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
     padding: 0 !important;
   }
   .bg-glow,
@@ -1022,7 +1081,7 @@ details p {
   }
   .print-header {
     display: block !important;
-    border-bottom: 2px solid #0F172A;
+    border-bottom: 2px solid #0f172a;
     padding-bottom: 12px;
     margin-bottom: 16px;
   }
@@ -1030,30 +1089,30 @@ details p {
     font-size: 0.8rem;
     font-weight: 700;
     text-transform: uppercase;
-    color: #2563EB;
+    color: #2563eb;
   }
   .calc-layout {
     display: block !important;
   }
   .card,
   .result-card {
-    background: #FFFFFF !important;
-    color: #0F172A !important;
-    border: 1px solid #CBD5E1 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
     box-shadow: none !important;
     position: static !important;
     padding: 18px !important;
   }
   .result-card *,
   .big-total {
-    color: #0F172A !important;
-    -webkit-text-fill-color: #0F172A !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
   }
   .precision-box,
   .meta-box,
   .breakdown-row.highlight {
-    background: #F8FAFC !important;
-    border-color: #CBD5E1 !important;
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
   }
 }
 /* =========================================================
@@ -1086,7 +1145,7 @@ details p {
 
 .mini-seg {
   padding: 3px;
-  background: #FFFFFF;
+  background: #ffffff;
 }
 
 .mini-seg .seg-btn {
@@ -1116,14 +1175,17 @@ details p {
   padding: 10px 11px;
   border-radius: 10px;
   border: 1.5px solid var(--border-subtle);
-  background: #FFFFFF;
+  background: #ffffff;
   color: var(--ink);
   cursor: pointer;
   display: flex;
   flex-direction: column;
   gap: 4px;
   font-family: inherit;
-  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .sit-btn strong {
@@ -1161,7 +1223,7 @@ details p {
 }
 
 .nested-box {
-  background: #FFFFFF;
+  background: #ffffff;
   border: 1px solid var(--border-accent);
   border-radius: 10px;
   padding: 12px;
@@ -1201,7 +1263,7 @@ details p {
 
 /* Sub-acordeones internos (Casos particulares / Desglose SS) */
 .mini-accordion {
-  background: #FFFFFF;
+  background: #ffffff;
   border: 1px solid var(--border-subtle);
   border-radius: 10px;
   padding: 10px 12px;
