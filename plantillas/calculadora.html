@@ -1,139 +1,786 @@
-{% extends "base.html" %}
-
-{% block title %}{{ pagina.titulo_seo }}{% endblock %}
-{% block description %}{{ pagina.meta_desc }}{% endblock %}
-{% block canonical %}{{ base_url }}/{{ pagina.slug }}/{% endblock %}
-{% block og_url %}{{ base_url }}/{{ pagina.slug }}/{% endblock %}
-{% block og_title %}{{ pagina.titulo_seo }}{% endblock %}
-{% block og_desc %}{{ pagina.meta_desc }}{% endblock %}
-
-{% block schema %}
+{% extends "base.html" %} {% block title %}{{ pagina.titulo_seo }}{% endblock %}
+{% block description %}{{ pagina.meta_desc }}{% endblock %} {% block canonical
+%}{{ base_url }}/{{ pagina.slug }}/{% endblock %} {% block og_url %}{{ base_url
+}}/{{ pagina.slug }}/{% endblock %} {% block og_title %}{{ pagina.titulo_seo
+}}{% endblock %} {% block og_desc %}{{ pagina.meta_desc }}{% endblock %} {%
+block schema %}
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {% for faq in pagina.faqs %}
-    {
-      "@type": "Question",
-      "name": {{ faq.pregunta | tojson }},
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": {{ faq.respuesta | tojson }}
-      }
-    }{% if not loop.last %},{% endif %}
-    {% endfor %}
-  ]
-}
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {% for faq in pagina.faqs %}
+      {
+        "@type": "Question",
+        "name": {{ faq.pregunta | tojson }},
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": {{ faq.respuesta | tojson }}
+        }
+      }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ]
+  }
 </script>
-{% endblock %}
-
-{% block content %}
-<nav class="breadcrumbs" aria-label="Ruta de navegación">
+{% endblock %} {% block content %}
+<nav class="breadcrumbs no-print" aria-label="Ruta de navegación">
   <a href="/">Inicio</a> <span>/</span> <span>{{ pagina.h1 }}</span>
 </nav>
 
-<section class="hero-card card">
+<section class="hero-card card no-print">
   <span class="pill pill-accent">{{ pagina.etiqueta }}</span>
   <h1>{{ pagina.h1 }}</h1>
   <p class="subtitle">{{ pagina.subtitulo }}</p>
 </section>
 
-<!-- Espacio reservado futuro para anuncio display sin saltos de diseño (CLS) -->
-<!-- <div class="ad-slot"></div> -->
+<!-- Cabecera visible únicamente al exportar/imprimir en PDF -->
+<div class="print-header">
+  <p class="print-brand">UtilHoy · laboral.utilhoy.com.es</p>
+  <h2>Informe orientativo: {{ pagina.h1 }}</h2>
+  <p id="print-summary-meta"></p>
+</div>
 
 <section class="calc-layout" aria-label="Simulador laboral">
-  <!-- PANEL IZQUIERDO: FORMULARIO -->
-  <form id="calc-form" class="card form-card" data-default-type="{{ pagina.tipo_defecto }}">
-    <h2>Introduce tus datos</h2>
-
-    <div class="field">
-      <label for="tipo-extincion">Motivo de finalización</label>
-      <select id="tipo-extincion" name="tipo">
-        <option value="baja_voluntaria">Baja voluntaria (0 días indemnización)</option>
-        <option value="improcedente">Despido improcedente (33 / 45 días por año)</option>
-        <option value="objetivo">Despido objetivo / causas ETOP (20 días por año)</option>
-        <option value="fin_temporal">Fin de contrato temporal (12 días por año)</option>
-      </select>
-    </div>
-
-    <div class="field-row">
-      <div class="field">
-        <label for="fecha-alta">Fecha de inicio en la empresa</label>
-        <input type="date" id="fecha-alta" required value="2023-01-15">
-      </div>
-      <div class="field">
-        <label for="fecha-baja">Fecha de baja / despido</label>
-        <input type="date" id="fecha-baja" required value="2027-01-15">
+  <!-- PANEL IZQUIERDO: FORMULARIO DUAL (COMPLETO + PASO A PASO) -->
+  <form
+    id="calc-form"
+    class="card form-card no-print"
+    data-default-type="{{ pagina.tipo_defecto }}"
+  >
+    <div class="form-top-bar">
+      <h2>Tus datos</h2>
+      <div
+        class="mode-switch"
+        role="group"
+        aria-label="Modo de visualización del formulario"
+      >
+        <button type="button" class="mode-btn is-active" data-view="full">
+          Vista completa
+        </button>
+        <button type="button" class="mode-btn" data-view="wizard">
+          Paso a paso
+        </button>
       </div>
     </div>
 
-    <div class="field-row">
-      <div class="field">
-        <label for="salario-mensual">Salario bruto mensual (€)</label>
-        <input type="number" id="salario-mensual" min="100" step="0.01" required value="1600">
-        <small>Sin contar las pagas extra si cobras 14 pagas.</small>
+    <!-- Barra de progreso (solo visible en modo Paso a paso) -->
+    <div class="wizard-progress" aria-live="polite">
+      <div class="wizard-progress-head">
+        <span id="wizard-step-label">Paso 1 de 4 · Tu salario habitual</span>
+        <span id="wizard-step-pct">25%</span>
       </div>
+      <div class="wizard-bar">
+        <span id="wizard-bar-fill" style="width: 25%"></span>
+      </div>
+    </div>
+
+    <!-- PASO 1: SALARIO (NETO EN MANO POR DEFECTO / BRUTO) -->
+    <div
+      class="calc-step active-step"
+      data-step="1"
+      data-step-title="Tu salario habitual"
+    >
       <div class="field">
-        <label for="num-pagas">Número de pagas al año</label>
-        <select id="num-pagas">
-          <option value="14">14 pagas (2 extras aparte)</option>
-          <option value="12">12 pagas (extras prorrateadas)</option>
+        <label>¿Qué importe conoces mejor?</label>
+        <div
+          class="segmented"
+          role="group"
+          aria-label="Tipo de salario introducido"
+        >
+          <button
+            type="button"
+            class="seg-btn is-active"
+            data-salary-mode="neto"
+          >
+            Lo que cobro en mano (Neto)
+          </button>
+          <button type="button" class="seg-btn" data-salary-mode="bruto">
+            Mi salario Bruto
+          </button>
+        </div>
+        <input type="hidden" id="salary-mode" value="neto" />
+      </div>
+
+      <div class="field">
+        <label for="salario-mensual" id="salario-label"
+          >Ingreso mensual habitual en tu cuenta (€)</label
+        >
+        <input
+          type="number"
+          id="salario-mensual"
+          min="100"
+          step="0.01"
+          required
+          value="1450"
+        />
+        <small id="salario-help"
+          >Pon lo que recibes un mes normal (sin contar si un mes cobraste paga
+          extra).</small
+        >
+      </div>
+    </div>
+
+    <!-- PASO 2: NÚMERO DE PAGAS -->
+    <div
+      class="calc-step"
+      data-step="2"
+      data-step-title="Distribución de pagas"
+    >
+      <div class="field">
+        <label>¿En cuántas pagas cobras al año?</label>
+        <div
+          class="segmented segmented-3"
+          role="group"
+          aria-label="Número de pagas anuales"
+        >
+          <button type="button" class="seg-btn is-active" data-pagas="14">
+            14 pagas
+          </button>
+          <button type="button" class="seg-btn" data-pagas="12">
+            12 pagas
+          </button>
+          <button type="button" class="seg-btn" data-pagas="unknown">
+            No lo sé
+          </button>
+        </div>
+        <input type="hidden" id="num-pagas" value="14" />
+        <p id="pagas-hint" class="inline-hint" hidden>
+          Si en verano y diciembre cobras casi el doble, tienes
+          <strong>14 pagas</strong>. Si todos los meses cobras prácticamente lo
+          mismo, tienes <strong>12 pagas</strong> (prorrateadas). Mientras
+          tanto, calculamos con 12 pagas.
+        </p>
+      </div>
+    </div>
+
+    <!-- PASO 3: MOTIVO Y FECHAS -->
+    <div
+      class="calc-step"
+      data-step="3"
+      data-step-title="Motivo de salida y antigüedad"
+    >
+      <div class="field">
+        <label for="tipo-extincion">Motivo de finalización</label>
+        <select id="tipo-extincion" name="tipo">
+          <option value="baja_voluntaria">
+            Baja voluntaria (0 días indemnización)
+          </option>
+          <option value="improcedente">
+            Despido improcedente (33 / 45 días por año)
+          </option>
+          <option value="objetivo">
+            Despido objetivo / causas ETOP (20 días por año)
+          </option>
+          <option value="fin_temporal">
+            Fin de contrato temporal (12 días por año)
+          </option>
         </select>
       </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="fecha-alta">Fecha de inicio en la empresa</label>
+          <input type="date" id="fecha-alta" required value="2023-03-01" />
+        </div>
+        <div class="field">
+          <label for="fecha-baja">Fecha de baja / despido</label>
+          <input type="date" id="fecha-baja" required value="2027-01-15" />
+        </div>
+      </div>
     </div>
 
-    <div class="field-row">
-      <div class="field">
-        <label for="vacaciones-disfrutadas">Vacaciones ya disfrutadas este año (días)</label>
-        <input type="number" id="vacaciones-disfrutadas" min="0" max="60" step="0.5" value="0">
-        <small>Se calculan sobre 30 días naturales/año.</small>
-      </div>
-      <div class="field">
-        <label for="dias-mes">Días trabajados del último mes</label>
-        <input type="number" id="dias-mes" min="0" max="31" step="1" placeholder="Automático">
-        <small>Déjalo vacío para usar el día de la fecha de baja.</small>
-      </div>
+    <!-- PASO 4: MODO PRECISO (IRPF MODELO 145 + SEGURIDAD SOCIAL + OTROS AJUSTES) -->
+    <div
+      class="calc-step"
+      data-step="4"
+      data-step-title="Afinar precisión (IRPF, SS y vacaciones)"
+    >
+      <details id="precise-panel" class="precise-accordion">
+        <summary>
+          <span
+            >Afinar precisión (IRPF Modelo 145, Seguridad Social,
+            vacaciones...)</span
+          >
+          <span class="optional-tag">Opcional</span>
+        </summary>
+
+        <div class="precise-body">
+          <!-- SUB-BLOQUE A: IRPF (EXACTO O MODELO 145) -->
+          <div class="subcard">
+            <div class="subcard-head">
+              <h3>1. Retención de IRPF</h3>
+              <div
+                class="segmented mini-seg"
+                role="group"
+                aria-label="Cómo indicar el IRPF"
+              >
+                <button
+                  type="button"
+                  class="seg-btn is-active"
+                  data-irpf-mode="exacto"
+                >
+                  % exacto
+                </button>
+                <button type="button" class="seg-btn" data-irpf-mode="m145">
+                  Modelo 145
+                </button>
+              </div>
+              <input type="hidden" id="irpf-mode" value="exacto" />
+            </div>
+
+            <!-- Opción sencilla: % exacto -->
+            <div id="irpf-exact-box" class="subcard-panel">
+              <div class="field">
+                <label for="irpf-manual"
+                  >Porcentaje de IRPF de tu nómina (%)</label
+                >
+                <input
+                  type="number"
+                  id="irpf-manual"
+                  min="0"
+                  max="47"
+                  step="0.1"
+                  placeholder="Automático (ej. 14,5)"
+                />
+                <small id="irpf-auto-hint"
+                  >Si lo dejas vacío, aplicamos la escala orientativa (Situación
+                  3 sin hijos).</small
+                >
+              </div>
+            </div>
+
+            <!-- Opción guiada: Modelo 145 de Hacienda -->
+            <div id="irpf-m145-box" class="subcard-panel" hidden>
+              <div class="field">
+                <label>Situación familiar (Modelo 145)</label>
+                <div
+                  class="sit-grid"
+                  role="group"
+                  aria-label="Situación familiar Modelo 145"
+                >
+                  <button type="button" class="sit-btn" data-m145-sit="1">
+                    <strong>Situación 1</strong>
+                    <span
+                      >Soltero/a, divorciado/a o viudo/a con hijos que conviven
+                      solo contigo.</span
+                    >
+                  </button>
+                  <button type="button" class="sit-btn" data-m145-sit="2">
+                    <strong>Situación 2</strong>
+                    <span
+                      >Casado/a cuyo cónyuge no gana más de 1.500 €/año.</span
+                    >
+                  </button>
+                  <button
+                    type="button"
+                    class="sit-btn is-active"
+                    data-m145-sit="3"
+                  >
+                    <strong>Situación 3</strong>
+                    <span
+                      >Resto: soltero/a sin hijos, casado/a con cónyuge activo o
+                      custodia compartida.</span
+                    >
+                  </button>
+                </div>
+                <input type="hidden" id="m145-situacion" value="3" />
+              </div>
+
+              <div class="field">
+                <label
+                  >Hijos / descendientes a cargo (menores de 25 años o
+                  discapacidad)</label
+                >
+                <div
+                  class="segmented seg-5"
+                  role="group"
+                  aria-label="Número de hijos a cargo"
+                >
+                  <button
+                    type="button"
+                    class="seg-btn is-active"
+                    data-m145-hijos="0"
+                  >
+                    0
+                  </button>
+                  <button type="button" class="seg-btn" data-m145-hijos="1">
+                    1
+                  </button>
+                  <button type="button" class="seg-btn" data-m145-hijos="2">
+                    2
+                  </button>
+                  <button type="button" class="seg-btn" data-m145-hijos="3">
+                    3
+                  </button>
+                  <button type="button" class="seg-btn" data-m145-hijos="4">
+                    4+
+                  </button>
+                </div>
+                <input type="hidden" id="m145-hijos" value="0" />
+                <small id="m145-sit1-note" hidden
+                  >En Situación 1 se requiere al menos 1 hijo a cargo y computa
+                  al 100%.</small
+                >
+              </div>
+
+              <!-- Campos que solo se despliegan si hay al menos 1 hijo -->
+              <div id="m145-hijos-extras" class="nested-box" hidden>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="m145-menores3"
+                      >¿Cuántos son menores de 3 años?</label
+                    >
+                    <select id="m145-menores3">
+                      <option value="0">Ninguno</option>
+                      <option value="1">1 hijo menor de 3 años</option>
+                      <option value="2">2 hijos menores de 3 años</option>
+                      <option value="3">3 hijos menores de 3 años</option>
+                      <option value="4">4 o más</option>
+                    </select>
+                  </div>
+                  <div class="field checkbox-field" id="m145-por-entero-wrap">
+                    <label class="check-label">
+                      <input type="checkbox" id="m145-por-entero" />
+                      <span>Cómputo al 100% (solo tú los declaras)</span>
+                    </label>
+                    <small
+                      >Sin marcar aplica el 50% habitual entre ambos
+                      progenitores.</small
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub-acordeón cerrado por defecto para casos menos frecuentes -->
+              <details class="mini-accordion">
+                <summary>
+                  Casos particulares (edad, discapacidad, temporal < 1 año...)
+                </summary>
+                <div class="mini-accordion-body">
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="m145-edad">Edad del trabajador</label>
+                      <select id="m145-edad">
+                        <option value="menor65">Menor de 65 años</option>
+                        <option value="65a74">Entre 65 y 74 años</option>
+                        <option value="75mas">75 años o más</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="m145-discapacidad"
+                        >Discapacidad del trabajador</label
+                      >
+                      <select id="m145-discapacidad">
+                        <option value="ninguna">Ninguna</option>
+                        <option value="33a64">Entre 33% y 64%</option>
+                        <option value="33a64_mov">
+                          33%–64% con movilidad reducida
+                        </option>
+                        <option value="65mas">65% o superior</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="m145-ascendientes"
+                      >Ascendientes mayores de 65 años a cargo</label
+                    >
+                    <select id="m145-ascendientes">
+                      <option value="0">Ninguno</option>
+                      <option value="1">1 ascendiente</option>
+                      <option value="2">2 o más ascendientes</option>
+                    </select>
+                  </div>
+
+                  <div class="check-stack">
+                    <label class="check-label">
+                      <input type="checkbox" id="m145-temporal-corto" />
+                      <span
+                        >Contrato temporal inferior a 1 año (mínimo legal 2%
+                        IRPF)</span
+                      >
+                    </label>
+                    <label class="check-label">
+                      <input type="checkbox" id="m145-movilidad" />
+                      <span
+                        >Movilidad geográfica (cambio de municipio tras estar en
+                        paro)</span
+                      >
+                    </label>
+                    <label class="check-label">
+                      <input type="checkbox" id="m145-hipoteca" />
+                      <span
+                        >Préstamo vivienda habitual anterior a 2013 (renta <
+                        33.007 €)</span
+                      >
+                    </label>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- SUB-BLOQUE B: SEGURIDAD SOCIAL (POR CONTRATO O % EXACTO) -->
+          <div class="subcard">
+            <div class="subcard-head">
+              <h3>2. Seguridad Social (cuota trabajador)</h3>
+              <div
+                class="segmented mini-seg"
+                role="group"
+                aria-label="Cómo indicar la Seguridad Social"
+              >
+                <button
+                  type="button"
+                  class="seg-btn is-active"
+                  data-ss-mode="perfil"
+                >
+                  Por contrato
+                </button>
+                <button type="button" class="seg-btn" data-ss-mode="exacto">
+                  % exacto
+                </button>
+              </div>
+              <input type="hidden" id="ss-mode" value="perfil" />
+            </div>
+
+            <!-- Opción guiada por contrato + desglose desplegable -->
+            <div id="ss-perfil-box" class="subcard-panel">
+              <div class="field">
+                <label for="ss-perfil">Régimen y tipo de contrato</label>
+                <select id="ss-perfil">
+                  <option value="indef_2027" selected>
+                    Indefinido — Régimen General 2027 (6,52%)
+                  </option>
+                  <option value="temp_2027">
+                    Temporal — Duración determinada 2027 (6,57%)
+                  </option>
+                  <option value="indef_2026">
+                    Indefinido — Tarifas 2026 (6,50%)
+                  </option>
+                  <option value="temp_2026">
+                    Temporal — Tarifas 2026 (6,55%)
+                  </option>
+                  <option value="sin_desempleo">
+                    Asimilado sin desempleo — p. ej. administrador (4,87%)
+                  </option>
+                  <option value="exento">
+                    Sin cotización SS en nómina (0%)
+                  </option>
+                </select>
+              </div>
+
+              <details class="mini-accordion">
+                <summary>
+                  Ver o personalizar desglose (CC, Desempleo, FP, MEI y tope)
+                </summary>
+                <div class="mini-accordion-body">
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="ss-cc">Contingencias comunes (%)</label>
+                      <input
+                        type="number"
+                        id="ss-cc"
+                        min="0"
+                        max="20"
+                        step="0.01"
+                        value="4.70"
+                      />
+                    </div>
+                    <div class="field">
+                      <label for="ss-desempleo">Desempleo (%)</label>
+                      <input
+                        type="number"
+                        id="ss-desempleo"
+                        min="0"
+                        max="10"
+                        step="0.01"
+                        value="1.55"
+                      />
+                    </div>
+                  </div>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="ss-fp">Formación profesional (%)</label>
+                      <input
+                        type="number"
+                        id="ss-fp"
+                        min="0"
+                        max="5"
+                        step="0.01"
+                        value="0.10"
+                      />
+                    </div>
+                    <div class="field">
+                      <label for="ss-mei">MEI trabajador (%)</label>
+                      <input
+                        type="number"
+                        id="ss-mei"
+                        min="0"
+                        max="5"
+                        step="0.01"
+                        value="0.17"
+                      />
+                    </div>
+                  </div>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="ss-tope">Base máxima mensual (€)</label>
+                      <input
+                        type="number"
+                        id="ss-tope"
+                        min="1000"
+                        max="15000"
+                        step="1"
+                        value="5101"
+                      />
+                    </div>
+                    <div class="field ss-total-pill">
+                      <label>Suma total aplicada</label>
+                      <strong id="ss-breakdown-total">6,52%</strong>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <!-- Opción directa: % exacto de nómina -->
+            <div id="ss-exact-box" class="subcard-panel" hidden>
+              <div class="field">
+                <label for="ss-manual"
+                  >Porcentaje total de Seguridad Social (%)</label
+                >
+                <input
+                  type="number"
+                  id="ss-manual"
+                  min="0"
+                  max="25"
+                  step="0.01"
+                  value="6.52"
+                  placeholder="Ej. 6,50"
+                />
+                <small
+                  >Suma los tipos de Contingencias Comunes + Desempleo +
+                  Formación + MEI de tu nómina.</small
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-BLOQUE C: VACACIONES, DÍAS DEL MES Y COMPLEMENTOS -->
+          <div class="subcard">
+            <h3>3. Vacaciones, último mes y complementos</h3>
+            <div class="field-row">
+              <div class="field">
+                <label for="vacaciones-disfrutadas"
+                  >Vacaciones disfrutadas este año (días)</label
+                >
+                <input
+                  type="number"
+                  id="vacaciones-disfrutadas"
+                  min="0"
+                  max="60"
+                  step="0.5"
+                  value="0"
+                />
+                <small>Sobre 30 días naturales al año.</small>
+              </div>
+              <div class="field">
+                <label for="dias-mes">Días trabajados del último mes</label>
+                <input
+                  type="number"
+                  id="dias-mes"
+                  min="0"
+                  max="31"
+                  step="1"
+                  placeholder="Automático"
+                />
+                <small>Vacío = usa el día de la fecha de baja.</small>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="devengo-extras"
+                  >Devengo de pagas extra (si cobras 14)</label
+                >
+                <select id="devengo-extras">
+                  <option value="semestral">Semestral (más habitual)</option>
+                  <option value="anual">
+                    Anual (de junio a junio / dic. a dic.)
+                  </option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="complementos-fijos"
+                  >Otros complementos brutos fijos (€/mes)</label
+                >
+                <input
+                  type="number"
+                  id="complementos-fijos"
+                  min="0"
+                  step="10"
+                  value="0"
+                />
+                <small>Pluses fijos o media de variables computables.</small>
+              </div>
+            </div>
+
+            <div class="field" id="preaviso-wrapper" hidden>
+              <label for="dias-preaviso"
+                >Días de preaviso incumplidos (descuento en baja
+                voluntaria)</label
+              >
+              <input
+                type="number"
+                id="dias-preaviso"
+                min="0"
+                max="60"
+                step="1"
+                value="0"
+              />
+              <small
+                >Solo si te marchas antes de cumplir el preaviso de tu
+                convenio.</small
+              >
+            </div>
+          </div>
+        </div>
+      </details>
     </div>
 
     <p id="form-error" class="form-error" role="alert"></p>
 
-    <button type="submit" class="btn btn-primary btn-full">Calcular importe</button>
+    <!-- Navegación del asistente paso a paso -->
+    <div class="wizard-nav">
+      <button type="button" id="wiz-prev" class="btn btn-ghost">
+        ← Anterior
+      </button>
+      <button type="button" id="wiz-next" class="btn btn-primary">
+        Siguiente →
+      </button>
+    </div>
+
+    <button type="submit" id="btn-submit-full" class="btn btn-primary btn-full">
+      Recalcular importe
+    </button>
   </form>
 
-  <!-- PANEL DERECHO: RESULTADOS -->
+  <!-- PANEL DERECHO: TICKET FINTECH CON PRECISIÓN, NETO/BRUTO Y PDF -->
   <aside class="card result-card" aria-live="polite">
-    <span class="eyebrow">Estimación bruta total</span>
-    <p id="res-total" class="big-total">0,00 €</p>
+    <!-- Indicador de precisión progresiva -->
+    <div class="precision-box" id="precision-box">
+      <div class="precision-head">
+        <span
+          >Nivel de precisión: <strong id="precision-label">Baja</strong></span
+        >
+        <span id="precision-score">1/4</span>
+      </div>
+      <div class="precision-bars" id="precision-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <p id="precision-tip" class="precision-tip">
+        Añade tu % de IRPF o salario bruto para afinar el cálculo.
+      </p>
+    </div>
+
+    <span class="eyebrow">Total neto estimado en cuenta</span>
+    <p id="res-total-neto" class="big-total">0,00 €</p>
+    <div class="total-subrow">
+      <span
+        >Total bruto estimado:
+        <strong id="res-total-bruto">0,00 €</strong></span
+      >
+    </div>
     <p id="res-antiguedad" class="antiguedad-badge">Antigüedad computada: —</p>
 
+    <!-- Barra visual proporcional de partidas -->
+    <div class="mix-section">
+      <div class="mix-bar" id="mix-bar" aria-label="Reparto visual del importe">
+        <span class="mix-seg seg-mes" id="seg-mes" style="width: 25%"></span>
+        <span class="mix-seg seg-vac" id="seg-vac" style="width: 15%"></span>
+        <span class="mix-seg seg-ext" id="seg-ext" style="width: 20%"></span>
+        <span class="mix-seg seg-ind" id="seg-ind" style="width: 40%"></span>
+      </div>
+      <div class="mix-legend">
+        <span><i class="dot-mes"></i>Mes</span>
+        <span><i class="dot-vac"></i>Vacaciones</span>
+        <span><i class="dot-ext"></i>Extras</span>
+        <span><i class="dot-ind"></i>Indemnización</span>
+      </div>
+    </div>
+
+    <!-- Desglose detallado -->
     <div class="breakdown">
       <div class="breakdown-row">
-        <span>Salario días trabajados del mes</span>
+        <span>Salario días trabajados (bruto)</span>
         <strong id="res-salario-mes">0,00 €</strong>
       </div>
       <div class="breakdown-row">
-        <span>Vacaciones no disfrutadas (<span id="res-vac-dias">0</span> días)</span>
+        <span
+          >Vacaciones pendientes (<span id="res-vac-dias">0</span> días)</span
+        >
         <strong id="res-vacaciones">0,00 €</strong>
       </div>
       <div class="breakdown-row">
         <span>Parte proporcional pagas extra</span>
         <strong id="res-pagas-extra">0,00 €</strong>
       </div>
+      <div class="breakdown-row discount-row" id="row-preaviso" hidden>
+        <span>Descuento preaviso incumplido</span>
+        <strong id="res-preaviso">-0,00 €</strong>
+      </div>
       <div class="breakdown-row subtotal">
-        <span>Subtotal Finiquito (bruto)</span>
-        <strong id="res-finiquito">0,00 €</strong>
+        <span>Finiquito bruto</span>
+        <strong id="res-finiquito-bruto">0,00 €</strong>
+      </div>
+      <div class="breakdown-row sub-muted">
+        <span>Retenciones finiquito (IRPF + SS est.)</span>
+        <strong id="res-finiquito-deduc">-0,00 €</strong>
+      </div>
+      <div class="breakdown-row subtotal-net">
+        <span>Finiquito neto estimado</span>
+        <strong id="res-finiquito-neto">0,00 €</strong>
       </div>
       <div class="breakdown-row highlight">
-        <span>Indemnización (<span id="res-indem-dias">0</span> días)</span>
-        <strong id="res-indemnizacion">0,00 €</strong>
+        <div>
+          <span>Indemnización (<span id="res-indem-dias">0</span> días)</span>
+          <small id="res-indem-tax" class="tax-note">Sin indemnización</small>
+        </div>
+        <strong id="res-indemnizacion-neto">0,00 €</strong>
       </div>
     </div>
 
     <div class="meta-box">
-      <p>Salario bruto anual estimado: <strong id="res-anual">0,00 €</strong></p>
-      <p>Salario diario regulador: <strong id="res-diario">0,00 €/día</strong></p>
+      <p>
+        <span id="meta-bruto-label">Bruto mensual reconstruido</span>:
+        <strong id="res-bruto-mes">0,00 €</strong>
+      </p>
+      <p>
+        Salario bruto anual estimado: <strong id="res-anual">0,00 €</strong>
+      </p>
+      <p>
+        Salario diario regulador: <strong id="res-diario">0,00 €/día</strong>
+      </p>
+      <p>
+        IRPF aplicado: <strong id="res-irpf-usado">—</strong> · SS:
+        <strong id="res-ss-usado">—</strong>
+      </p>
     </div>
+
+    <div class="ticket-actions no-print">
+      <button type="button" id="btn-print-pdf" class="btn-ticket">
+        Guardar en PDF
+      </button>
+      <button type="button" id="btn-share-link" class="btn-ticket">
+        Copiar enlace
+      </button>
+    </div>
+    <p
+      id="share-feedback"
+      class="share-feedback no-print"
+      role="status"
+      aria-live="polite"
+    ></p>
   </aside>
 </section>
 
@@ -142,7 +789,7 @@
   <p>{{ pagina.nota_legal_caso }}</p>
 </section>
 
-<section class="card faq-card" aria-labelledby="faq-title">
+<section class="card faq-card no-print" aria-labelledby="faq-title">
   <h2 id="faq-title">Preguntas frecuentes</h2>
   <div class="faq-list">
     {% for faq in pagina.faqs %}
@@ -154,21 +801,20 @@
   </div>
 </section>
 
-<section class="related-section" aria-label="Otras calculadoras laborales">
+<section
+  class="related-section no-print"
+  aria-label="Otras calculadoras laborales"
+>
   <h2>Otras calculadoras relacionadas</h2>
   <div class="related-grid">
-    {% for otra in paginas %}
-      {% if otra.slug != pagina.slug %}
-      <a href="/{{ otra.slug }}/" class="card related-card">
-        <span class="eyebrow">{{ otra.etiqueta }}</span>
-        <h3>{{ otra.h1 }}</h3>
-      </a>
-      {% endif %}
-    {% endfor %}
+    {% for otra in paginas %} {% if otra.slug != pagina.slug %}
+    <a href="/{{ otra.slug }}/" class="card related-card">
+      <span class="eyebrow">{{ otra.etiqueta }}</span>
+      <h3>{{ otra.h1 }}</h3>
+    </a>
+    {% endif %} {% endfor %}
   </div>
 </section>
-{% endblock %}
-
-{% block scripts %}
+{% endblock %} {% block scripts %}
 <script src="/static/calculator.js" defer></script>
 {% endblock %}

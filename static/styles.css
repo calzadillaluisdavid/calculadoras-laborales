@@ -642,3 +642,601 @@ details p {
     padding: 20px;
   }
 }
+/* =========================================================
+   V2: MODO DUAL (COMPLETO + PASO A PASO), PRECISIÓN Y PDF
+   ========================================================= */
+.form-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.form-top-bar h2 {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.mode-switch {
+  display: inline-flex;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.mode-btn.is-active {
+  background: #FFFFFF;
+  color: var(--cobalt-dark);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Controles segmentados (Neto/Bruto y 12/14/No lo sé) */
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  background: var(--bg-input);
+  padding: 5px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.segmented-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.seg-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 9px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.seg-btn:hover {
+  color: var(--ink);
+}
+
+.seg-btn.is-active {
+  background: #FFFFFF;
+  color: var(--cobalt-dark);
+  border-color: var(--border-accent);
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.12);
+}
+
+.inline-hint {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  background: var(--bg-tint);
+  border: 1px solid var(--border-accent);
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+
+.calc-step {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Acordeón Afinar precisión */
+.precise-accordion {
+  background: #F8FAFF;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.precise-accordion[open] {
+  border-style: solid;
+  border-color: var(--border-accent);
+  background: #FFFFFF;
+}
+
+.precise-accordion summary {
+  font-size: 0.88rem;
+  color: var(--cobalt-dark);
+}
+
+.optional-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--bg-tint);
+  color: var(--cobalt-dark);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: auto;
+  margin-right: 8px;
+}
+
+.precise-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Lógica visual del modo Asistente paso a paso */
+.wizard-progress,
+.wizard-nav {
+  display: none;
+}
+
+.form-card.is-wizard .wizard-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-card.is-wizard .calc-step:not(.active-step) {
+  display: none;
+}
+
+.form-card.is-wizard .wizard-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.form-card.is-wizard #btn-submit-full {
+  display: none;
+}
+
+.wizard-progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--cobalt-dark);
+}
+
+.wizard-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--border-subtle);
+  overflow: hidden;
+}
+
+.wizard-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cobalt), var(--mint));
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.btn-ghost {
+  background: var(--bg-input);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+}
+
+.btn-ghost:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Indicador de precisión dentro del ticket oscuro */
+.precision-box {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.precision-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: #CBD5E1;
+}
+
+.precision-head strong {
+  color: #FFFFFF;
+}
+
+.precision-bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.precision-bars span {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.lvl-1 .precision-bars span.filled { background: #F59E0B; }
+.lvl-2 .precision-bars span.filled { background: #38BDF8; }
+.lvl-3 .precision-bars span.filled { background: #34D399; }
+.lvl-4 .precision-bars span.filled { background: #2DD4BF; }
+
+.precision-tip {
+  font-size: 0.74rem;
+  color: #94A3B8;
+  line-height: 1.4;
+}
+
+.total-subrow {
+  font-size: 0.86rem;
+  color: #CBD5E1;
+  margin-top: -8px;
+}
+
+.total-subrow strong {
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Barra proporcional de partidas */
+.mix-section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mix-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mix-seg { transition: width 0.25s ease; }
+.seg-mes, .dot-mes { background: #60A5FA; }
+.seg-vac, .dot-vac { background: #A78BFA; }
+.seg-ext, .dot-ext { background: #FBBF24; }
+.seg-ind, .dot-ind { background: #2DD4BF; }
+
+.mix-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.72rem;
+  color: #CBD5E1;
+}
+
+.mix-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mix-legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.sub-muted {
+  font-size: 0.82rem;
+  color: #94A3B8;
+}
+
+.sub-muted strong,
+.discount-row strong {
+  color: #FCA5A5;
+}
+
+.subtotal-net {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.tax-note {
+  display: block;
+  font-size: 0.72rem;
+  color: #99F6E4;
+  font-weight: 500;
+}
+
+/* Botones del ticket (PDF y Enlace) */
+.ticket-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn-ticket {
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.16s ease;
+}
+
+.btn-ticket:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.share-feedback {
+  font-size: 0.76rem;
+  color: #5EEAD4;
+  min-height: 1.1em;
+  text-align: center;
+}
+
+.print-header {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .segmented {
+    grid-template-columns: 1fr;
+  }
+  .segmented-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* =========================================================
+   IMPRESIÓN / EXPORTAR INFORME LIMPIO EN PDF (A4)
+   ========================================================= */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    padding: 0 !important;
+  }
+  .bg-glow,
+  .topbar,
+  .no-print {
+    display: none !important;
+  }
+  .print-header {
+    display: block !important;
+    border-bottom: 2px solid #0F172A;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .print-brand {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #2563EB;
+  }
+  .calc-layout {
+    display: block !important;
+  }
+  .card,
+  .result-card {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: none !important;
+    position: static !important;
+    padding: 18px !important;
+  }
+  .result-card *,
+  .big-total {
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
+  }
+  .precision-box,
+  .meta-box,
+  .breakdown-row.highlight {
+    background: #F8FAFC !important;
+    border-color: #CBD5E1 !important;
+  }
+}
+/* =========================================================
+   V2.1: SUB-BLOQUES IRPF MODELO 145 Y SEGURIDAD SOCIAL
+   ========================================================= */
+.subcard {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.subcard h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.subcard-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mini-seg {
+  padding: 3px;
+  background: #FFFFFF;
+}
+
+.mini-seg .seg-btn {
+  padding: 5px 10px;
+  font-size: 0.77rem;
+}
+
+.subcard-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.subcard-panel[hidden] {
+  display: none;
+}
+
+/* Tarjetas de Situación 1, 2 y 3 del Modelo 145 */
+.sit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.sit-btn {
+  text-align: left;
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-subtle);
+  background: #FFFFFF;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: inherit;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sit-btn strong {
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+
+.sit-btn span {
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: var(--ink-muted);
+}
+
+.sit-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.sit-btn.is-active {
+  border-color: var(--cobalt);
+  background: var(--bg-tint);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.sit-btn.is-active strong {
+  color: var(--cobalt-dark);
+}
+
+.seg-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.seg-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.nested-box {
+  background: #FFFFFF;
+  border: 1px solid var(--border-accent);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.nested-box[hidden] {
+  display: none;
+}
+
+.checkbox-field {
+  justify-content: center;
+}
+
+.check-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.check-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.check-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: var(--cobalt);
+  flex-shrink: 0;
+}
+
+/* Sub-acordeones internos (Casos particulares / Desglose SS) */
+.mini-accordion {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.mini-accordion summary {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.mini-accordion-body {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ss-total-pill {
+  justify-content: center;
+  background: var(--bg-tint);
+  border: 1px solid var(--border-accent);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.ss-total-pill strong {
+  font-size: 1.15rem;
+  color: var(--cobalt-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 700px) {
+  .sit-grid {
+    grid-template-columns: 1fr;
+  }
+}
