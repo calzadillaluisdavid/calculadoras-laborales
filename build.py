@@ -7,6 +7,7 @@ from jinja2 import Environment, FileSystemLoader
 BASE_URL = "https://laboral.utilhoy.com.es"
 ROOT_DIR = Path(__file__).parent
 DATA_FILE = ROOT_DIR / "datos" / "paginas.json"
+NOMINAS_FILE = ROOT_DIR / "datos" / "nominas.json"
 TEMPLATES_DIR = ROOT_DIR / "plantillas"
 STATIC_DIR = ROOT_DIR / "static"
 DIST_DIR = ROOT_DIR / "dist"
@@ -17,11 +18,10 @@ def build() -> None:
         shutil.rmtree(DIST_DIR)
     DIST_DIR.mkdir(parents=True)
 
-    # Copiar CSS y JS estáticos
     shutil.copytree(STATIC_DIR, DIST_DIR / "static")
 
-    # Cargar datos de páginas SEO
     paginas = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+    nominas = json.loads(NOMINAS_FILE.read_text(encoding="utf-8"))
     hoy = date.today().isoformat()
 
     env = Environment(
@@ -29,24 +29,24 @@ def build() -> None:
         autoescape=True,
     )
 
-    # 1. Generar portada principal (/index.html)
-    tpl_index = env.get_template("index.html")
-    html_index = tpl_index.render(
+    # 1. Portada principal (/index.html)
+    html_index = env.get_template("index.html").render(
         base_url=BASE_URL,
         paginas=paginas,
+        nominas=nominas,
         anio=date.today().year,
     )
     (DIST_DIR / "index.html").write_text(html_index, encoding="utf-8")
 
-    # 2. Generar cada calculadora en su propia URL limpia (/slug/index.html)
-    tpl_calc = env.get_template("calculadora.html")
     urls_sitemap = [f"{BASE_URL}/"]
 
+    # 2. Calculadoras de finiquito e indemnización (12)
+    tpl_calc = env.get_template("calculadora.html")
     for idx, pagina in enumerate(paginas):
         out_dir = DIST_DIR / pagina["slug"]
         out_dir.mkdir(parents=True, exist_ok=True)
         otras = paginas[idx + 1:] + paginas[:idx]
-        relacionadas = otras[:6]
+        relacionadas = otras[:4] + nominas[:2]
         html_page = tpl_calc.render(
             base_url=BASE_URL,
             pagina=pagina,
@@ -57,12 +57,27 @@ def build() -> None:
         (out_dir / "index.html").write_text(html_page, encoding="utf-8")
         urls_sitemap.append(f"{BASE_URL}/{pagina['slug']}/")
 
+    # 3. Calculadoras de nómina, IRPF y coste empresa (4)
+    tpl_nom = env.get_template("nomina.html")
+    for idx, pagina in enumerate(nominas):
+        out_dir = DIST_DIR / pagina["slug"]
+        out_dir.mkdir(parents=True, exist_ok=True)
+        otras_nom = nominas[idx + 1:] + nominas[:idx]
+        relacionadas = otras_nom + paginas[:3]
+        html_page = tpl_nom.render(
+            base_url=BASE_URL,
+            pagina=pagina,
+            relacionadas=relacionadas,
+            anio=date.today().year,
+        )
+        (out_dir / "index.html").write_text(html_page, encoding="utf-8")
+        urls_sitemap.append(f"{BASE_URL}/{pagina['slug']}/")
 
-    # 3. Generar robots.txt
+    # 4. robots.txt
     robots = f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n"
     (DIST_DIR / "robots.txt").write_text(robots, encoding="utf-8")
 
-    # 4. Generar sitemap.xml
+    # 5. sitemap.xml
     items = "\n".join(
         f"  <url>\n"
         f"    <loc>{url}</loc>\n"
@@ -80,7 +95,9 @@ def build() -> None:
     )
     (DIST_DIR / "sitemap.xml").write_text(sitemap, encoding="utf-8")
 
-    print(f"Build completado: {len(paginas)} calculadoras + portada generadas en {DIST_DIR}")
+    print(
+        f"Build completado: {len(paginas)} finiquitos + {len(nominas)} nóminas + portada en {DIST_DIR}"
+    )
 
 
 if __name__ == "__main__":

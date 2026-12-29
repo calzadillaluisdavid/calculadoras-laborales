@@ -1,28 +1,45 @@
 {% extends "base.html" %}
 
-{% block title %}Calculadoras Laborales España 2027 | Finiquito e Indemnización{% endblock %}
-{% block description %}Calcula gratis tu finiquito por baja voluntaria, indemnización por despido improcedente, despido objetivo o fin de contrato temporal en España.{% endblock %}
+{% block title %}Calculadoras Laborales España 2027 | Nómina, IRPF, Finiquito y Despido{% endblock %}
+{% block description %}Calculadoras laborales gratuitas en España: reconstructor de nómina desde el sueldo neto, comprobador de IRPF 2027, finiquito e indemnización por despido.{% endblock %}
 {% block canonical %}{{ base_url }}/{% endblock %}
 {% block og_url %}{{ base_url }}/{% endblock %}
 {% block og_title %}Calculadoras Laborales España 2027{% endblock %}
 
 {% block content %}
 <section class="hero-card card">
-  <span class="pill pill-accent">Actualizado 2027 · Legislación España</span>
-  <h1>Calculadoras de <span class="text-gradient">Finiquito e Indemnización</span></h1>
+  <span class="pill pill-accent">Actualizado 2027 · AEAT Modelo 145 + Estatuto de los Trabajadores</span>
+  <h1>Calculadoras de <span class="text-gradient">Nómina, Finiquito e Indemnización</span></h1>
   <p class="subtitle">
-    Herramientas rápidas, gratuitas y sin registros para saber exactamente cuánto te corresponde cobrar antes de firmar un finiquito o un despido.
+    Herramientas gratuitas y sin registros diseñadas para trabajadores en España: reconstruye tu nómina desde el neto, comprueba tu IRPF o calcula tu finiquito antes de firmar.
   </p>
 </section>
 
-<section class="hub-grid" aria-label="Listado de calculadoras laborales">
-  {% for p in paginas %}
-  <article class="card hub-card">
-    <span class="eyebrow">{{ p.etiqueta }}</span>
-    <h2>{{ p.h1 }}</h2>
-    <p>{{ p.resumen_corto }}</p>
-    <a href="/{{ p.slug }}/" class="btn btn-primary">Abrir calculadora →</a>
-  </article>
-  {% endfor %}
+<section class="hub-section" aria-labelledby="sec-nom-title">
+  <h2 id="sec-nom-title" class="section-heading">Nómina, Sueldo Neto, IRPF y Coste Empresa</h2>
+  <div class="hub-grid">
+    {% for n in nominas %}
+    <article class="card hub-card">
+      <span class="eyebrow">{{ n.etiqueta }}</span>
+      <h3>{{ n.h1 }}</h3>
+      <p>{{ n.resumen_corto }}</p>
+      <a href="/{{ n.slug }}/" class="btn btn-primary">Abrir herramienta →</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="hub-section" aria-labelledby="sec-fin-title">
+  <h2 id="sec-fin-title" class="section-heading">Finiquito e Indemnización por Despido</h2>
+  <div class="hub-grid">
+    {% for p in paginas %}
+    <article class="card hub-card">
+      <span class="eyebrow">{{ p.etiqueta }}</span>
+      <h3>{{ p.h1 }}</h3>
+      <p>{{ p.resumen_corto }}</p>
+      <a href="/{{ p.slug }}/" class="btn btn-primary">Abrir calculadora →</a>
+    </article>
+    {% endfor %}
+  </div>
 </section>
 {% endblock %}

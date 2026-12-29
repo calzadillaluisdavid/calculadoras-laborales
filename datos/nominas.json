@@ -1,0 +1,110 @@
+[
+  {
+    "slug": "reconstruir-nomina-desde-neto",
+    "titulo_seo": "Reconstruir Nómina desde el Sueldo Neto 2027 (Calcular Bruto al Revés)",
+    "meta_desc": "Calcula tu salario bruto anual y mensual a partir de lo que cobras neto en tu cuenta. Reconstruye tu nómina paso a paso: IRPF, Seguridad Social y coste empresa.",
+    "h1": "Reconstructor de Nómina desde el Sueldo Neto",
+    "etiqueta": "Neto → Bruto · Auditoría de nómina",
+    "subtitulo": "Introduce lo que recibes en mano cada mes (y tu % de IRPF si lo conoces) para reconstruir tu nómina completa: salario bruto, bases, Seguridad Social y coste total para tu empresa.",
+    "modo_defecto": "neto",
+    "importe_defecto": 1450,
+    "pagas_defecto": 14,
+    "resumen_corto": "Reconstruye tu salario bruto, cotizaciones y coste empresa partiendo solo de lo que te ingresan en el banco.",
+    "nota_practica": "Para clavar el bruto real al euro (±1 €), introduce tu ingreso neto de un mes normal y el porcentaje de IRPF que figura en tu nómina. Si dejas el IRPF vacío, el motor calcula el tipo mínimo oficial de Hacienda (AEAT 2026/2027) según tu Modelo 145 asumiendo un salario lineal sin variables ni regularizaciones.",
+    "faqs": [
+      {
+        "pregunta": "¿Por qué en 14 pagas se cobra más neto en la paga extra que en un mes normal?",
+        "respuesta": "Porque en España las cotizaciones a la Seguridad Social del trabajador se prorratean en los 12 meses ordinarios (cotizando sobre 14/12 cada mes). Al cobrar la paga extra de verano o Navidad solo se descuenta el IRPF, no la Seguridad Social."
+      },
+      {
+        "pregunta": "¿Puedo reconstruir mi salario bruto si mi nómina tuvo una regularización de IRPF?",
+        "respuesta": "Sí. Solo tienes que escribir el porcentaje exacto de IRPF que aparece en esa nómina. El simulador usará ese tipo real para despejar tu salario bruto y, además, te avisará de cuántos puntos se desvía respecto al mínimo anual de Hacienda."
+      },
+      {
+        "pregunta": "¿Qué diferencia hay entre mi salario bruto y mi base de cotización?",
+        "respuesta": "Si cobras en 12 pagas, suelen coincidir (salvo dietas exentas o superar la base máxima). Si cobras en 14 pagas, tu base de cotización mensual es mayor que el bruto del mes porque incluye la prorrata de las dos pagas extras."
+      }
+    ]
+  },
+  {
+    "slug": "calculadora-sueldo-neto-2027",
+    "titulo_seo": "Calculadora de Sueldo Neto 2027 España (IRPF Modelo 145 + Seguridad Social)",
+    "meta_desc": "Calcula tu sueldo neto mensual en 12 o 14 pagas con las tablas oficiales de IRPF 2027 (incluye nueva reducción SMI 2027), Modelo 145 y cotizaciones SS actualizadas.",
+    "h1": "Calculadora de Sueldo Neto 2027",
+    "etiqueta": "Tablas AEAT 2027 · Modelo 145 completo",
+    "subtitulo": "Pasa de salario bruto anual a euros limpios en tu cuenta cada mes (y en cada paga extra), con desglose completo de IRPF, Contingencias Comunes, Desempleo, FP y MEI 2027.",
+    "modo_defecto": "bruto_anual",
+    "importe_defecto": 24000,
+    "pagas_defecto": 14,
+    "resumen_corto": "Convierte tu salario bruto anual a neto mensual en 12 o 14 pagas con tablas oficiales 2027 y Modelo 145.",
+    "nota_practica": "En 2027 el algoritmo de retenciones incorpora la nueva reducción vinculada al SMI (hasta 18.004 € anuales con 0% de retención en indefinidos y ajuste progresivo hasta 23.171,89 €) y el incremento del Mecanismo de Equidad Intergeneracional (MEI del 0,17% para el trabajador). Abre el bloque del Modelo 145 si tienes hijos, cónyuge sin rentas o discapacidad.",
+    "faqs": [
+      {
+        "pregunta": "¿Se cobra más dinero neto al año en 12 pagas o en 14 pagas?",
+        "respuesta": "El salario neto anual total es exactamente el mismo. La única diferencia es cómo se reparte a lo largo del año: en 12 pagas cobras más cada mes, mientras que en 14 pagas recibes una mensualidad ordinaria algo menor más dos pagas extraordinarias."
+      },
+      {
+        "pregunta": "¿Cuánto cotiza un trabajador a la Seguridad Social en 2027?",
+        "respuesta": "En Régimen General indefinido suma un 6,52% (4,70% Contingencias Comunes + 1,55% Desempleo + 0,10% Formación Profesional + 0,17% MEI). En contrato temporal sube al 6,57% por el tipo de desempleo (1,60%)."
+      },
+      {
+        "pregunta": "¿Por qué puede variar ligeramente el IRPF respecto a mi empresa?",
+        "respuesta": "Esta calculadora aplica el algoritmo estatal de retenciones del Modelo 145 sobre un año completo. Pueden existir variaciones si entraste a mitad de año, si recibes retribuciones en especie o si pediste voluntariamente un tipo superior."
+      }
+    ]
+  },
+  {
+    "slug": "comprobar-retencion-irpf-nomina",
+    "titulo_seo": "Comprobar si me Retienen Bien el IRPF en la Nómina 2027 (Auditor Modelo 145)",
+    "meta_desc": "Verifica al instante si tu empresa te está reteniendo de más o de menos en el IRPF según tu salario y el Modelo 145, y evita sustos en la Declaración de la Renta.",
+    "h1": "Comprobador y Auditor de IRPF en Nómina",
+    "etiqueta": "Verificador AEAT · Evita sustos en la Renta",
+    "subtitulo": "Introduce tu sueldo y el porcentaje de IRPF que te aplican ahora mismo. Comparamos tu nómina frente al tipo mínimo legal de Hacienda para detectar excesos o falta de retención.",
+    "modo_defecto": "neto",
+    "importe_defecto": 1450,
+    "pagas_defecto": 12,
+    "resumen_corto": "Comprueba si tu empresa te retiene el IRPF correcto o si tendrás que pagar o te devolverán en la Renta.",
+    "nota_practica": "Si el auditor detecta que te retienen por encima del mínimo legal, suele deberse a una regularización a mitad de año, a pluses/variables proyectados o a una solicitud voluntaria (y el exceso se recupera al hacer la Renta). Si te retienen por debajo —muy habitual en contratos temporales al 2% o al cambiar de empresa— conviene reservar esa diferencia anual.",
+    "faqs": [
+      {
+        "pregunta": "¿Por qué me ha subido de golpe el IRPF en la nómina a mitad de año?",
+        "respuesta": "Suele deberse a una regularización obligatoria (Art. 87 del Reglamento del IRPF): si subió tu sueldo, pasaste de temporal a indefinido o cobraste variables no previstos, la empresa debe repartir el impuesto pendiente del año entre los meses que quedan hasta diciembre."
+      },
+      {
+        "pregunta": "¿Puedo pedir a mi empresa que me suba el IRPF para no pagar en la Renta?",
+        "respuesta": "Sí. Puedes solicitar por escrito a Recursos Humanos un tipo de retención superior al mínimo legal en cualquier momento (al menos 5 días antes de confeccionar la nómina). Lo que nunca permite la ley es pedir una retención inferior al mínimo obligatorio."
+      },
+      {
+        "pregunta": "¿Qué pasa si he tenido dos pagadores en el mismo año?",
+        "respuesta": "Cada empresa calcula tu retención como si fuera tu único sueldo del año, por lo que suelen aplicar un porcentaje bajo. Al juntar ambos ingresos en la Renta, el tramo real es mayor y suele salir a pagar si no ajustaste el IRPF."
+      }
+    ]
+  },
+  {
+    "slug": "calculadora-coste-empresa-trabajador",
+    "titulo_seo": "Calculadora de Coste de Empresa de un Trabajador 2027 (Seguridad Social Patronal)",
+    "meta_desc": "Calcula cuánto cuesta realmente contratar a un trabajador en España en 2027: salario bruto, Seguridad Social a cargo de la empresa (32%+), FOGASA, MEI y AT/EP.",
+    "h1": "Calculadora de Coste Empresa de un Trabajador",
+    "etiqueta": "SS Patronal 2027 · Coste real mensual y anual",
+    "subtitulo": "Descubre el coste total real que asume la empresa por cada salario neto o bruto, desglosando Contingencias Comunes, Desempleo patronal, FOGASA, Formación, MEI y tarifa AT/EP.",
+    "modo_defecto": "bruto_anual",
+    "importe_defecto": 26000,
+    "pagas_defecto": 14,
+    "resumen_corto": "Calcula el coste laboral total mensual y anual de un empleado incluyendo las cotizaciones patronales 2027.",
+    "nota_practica": "Sobre el salario bruto del empleado (hasta la base máxima mensual), la empresa paga alrededor de un 32% adicional en cotizaciones sociales (23,60% Contingencias Comunes, 5,50% o 6,70% Desempleo, 0,20% FOGASA, 0,60% Formación Profesional, 0,83% MEI en 2027 y el tipo de Accidentes de Trabajo según actividad económica).",
+    "faqs": [
+      {
+        "pregunta": "¿Cuánto paga la empresa a la Seguridad Social por un trabajador en 2027?",
+        "respuesta": "Aproximadamente un 32,23% en contrato indefinido de oficina (AT/EP 1,50%) y un 33,43% en contrato temporal. En actividades de mayor riesgo laboral como transporte/reparto (AT/EP ~3,70%) o construcción (~6,70%), el porcentaje sube en consecuencia."
+      },
+      {
+        "pregunta": "¿El coste de empresa incluye las pagas extras prorrateadas?",
+        "respuesta": "Sí. Aunque el empleado cobre en 14 pagas, el coste mensual medio divide el bruto anual y las cotizaciones patronales entre 12 meses para reflejar el desembolso real de tesorería."
+      },
+      {
+        "pregunta": "¿Qué ocurre con la Seguridad Social de la empresa en salarios muy altos?",
+        "respuesta": "Las cotizaciones ordinarias se topan en la base máxima mensual (~5.101 €/mes). No obstante, para retribuciones que superan esa base máxima existe la cuota adicional de solidaridad progresiva introducida a partir de 2025."
+      }
+    ]
+  }
+]
