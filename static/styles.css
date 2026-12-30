@@ -1462,3 +1462,138 @@ details p {
     border-color: #CBD5E1 !important;
   }
 }
+/* =========================================================
+   V2.3: SIMULADOR IRPF 2 PAGADORES Y RENTA
+   ========================================================= */
+.payers-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.payer-card {
+  background: var(--bg-input);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.payer-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.payer-num {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--cobalt);
+  color: #FFFFFF;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.payer-name-in {
+  flex: 1;
+  border: 1px solid transparent;
+  background: transparent;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink);
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.payer-name-in:focus {
+  outline: none;
+  background: #FFFFFF;
+  border-color: var(--cobalt);
+}
+
+.btn-remove-payer {
+  border: 1px solid var(--border-subtle);
+  background: #FFFFFF;
+  color: var(--ink-muted);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn-remove-payer:hover {
+  border-color: #EF4444;
+  color: #DC2626;
+}
+
+.ret-input-group {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.ret-unit-switch {
+  display: inline-flex;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 2px;
+}
+
+.ret-unit-switch button {
+  border: none;
+  background: transparent;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-weight: 800;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.ret-unit-switch button.is-active {
+  background: var(--cobalt);
+  color: #FFFFFF;
+}
+
+.ss-auto-note {
+  justify-content: center;
+  background: #FFFFFF;
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+
+.ss-auto-note strong {
+  font-size: 1rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-add-payer {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px dashed var(--cobalt);
+  background: var(--bg-tint);
+  color: var(--cobalt-dark);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-add-payer:hover {
+  background: #DBEAFE;
+}
+
+.big-total.tone-pay { color: #FCA5A5; }
+.big-total.tone-refund { color: #5EEAD4; }

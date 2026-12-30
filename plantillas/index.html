@@ -29,6 +29,20 @@
   </div>
 </section>
 
+<section class="hub-section" aria-labelledby="sec-renta-title">
+  <h2 id="sec-renta-title" class="section-heading">Campaña de la Renta e IRPF (2 Pagadores y SEPE)</h2>
+  <div class="hub-grid">
+    {% for r in renta %}
+    <article class="card hub-card">
+      <span class="eyebrow">{{ r.etiqueta }}</span>
+      <h3>{{ r.h1 }}</h3>
+      <p>{{ r.resumen_corto }}</p>
+      <a href="/{{ r.slug }}/" class="btn btn-primary">Simular Renta →</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
 <section class="hub-section" aria-labelledby="sec-fin-title">
   <h2 id="sec-fin-title" class="section-heading">Finiquito e Indemnización por Despido</h2>
   <div class="hub-grid">

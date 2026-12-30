@@ -7,6 +7,7 @@ from jinja2 import Environment, FileSystemLoader
 BASE_URL = "https://laboral.utilhoy.com.es"
 ROOT_DIR = Path(__file__).parent
 DATA_FILE = ROOT_DIR / "datos" / "paginas.json"
+RENTA_FILE = ROOT_DIR / "datos" / "renta.json"
 NOMINAS_FILE = ROOT_DIR / "datos" / "nominas.json"
 TEMPLATES_DIR = ROOT_DIR / "plantillas"
 STATIC_DIR = ROOT_DIR / "static"
@@ -21,6 +22,7 @@ def build() -> None:
     shutil.copytree(STATIC_DIR, DIST_DIR / "static")
 
     paginas = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+    renta = json.loads(RENTA_FILE.read_text(encoding="utf-8"))
     nominas = json.loads(NOMINAS_FILE.read_text(encoding="utf-8"))
     hoy = date.today().isoformat()
 
@@ -33,6 +35,7 @@ def build() -> None:
     html_index = env.get_template("index.html").render(
         base_url=BASE_URL,
         paginas=paginas,
+        renta=renta,
         nominas=nominas,
         anio=date.today().year,
     )
@@ -72,6 +75,23 @@ def build() -> None:
         )
         (out_dir / "index.html").write_text(html_page, encoding="utf-8")
         urls_sitemap.append(f"{BASE_URL}/{pagina['slug']}/")
+        
+    # 3B. Calculadoras de IRPF 2 pagadores y Renta (2)
+    tpl_dp = env.get_template("dos_pagadores.html")
+    for idx, pagina in enumerate(renta):
+        out_dir = DIST_DIR / pagina["slug"]
+        out_dir.mkdir(parents=True, exist_ok=True)
+        otras_renta = renta[idx + 1:] + renta[:idx]
+        relacionadas = otras_renta + nominas[:3] + paginas[:2]
+        html_page = tpl_dp.render(
+            base_url=BASE_URL,
+            pagina=pagina,
+            relacionadas=relacionadas,
+            anio=date.today().year,
+        )
+        (out_dir / "index.html").write_text(html_page, encoding="utf-8")
+        urls_sitemap.append(f"{BASE_URL}/{pagina['slug']}/")
+
 
     # 4. robots.txt
     robots = f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n"

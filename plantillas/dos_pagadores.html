@@ -1,0 +1,262 @@
+{% extends "base.html" %}
+
+{% block title %}{{ pagina.titulo_seo }}{% endblock %}
+{% block description %}{{ pagina.meta_desc }}{% endblock %}
+{% block canonical %}{{ base_url }}/{{ pagina.slug }}/{% endblock %}
+{% block og_url %}{{ base_url }}/{{ pagina.slug }}/{% endblock %}
+{% block og_title %}{{ pagina.titulo_seo }}{% endblock %}
+{% block og_desc %}{{ pagina.meta_desc }}{% endblock %}
+
+{% block schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for faq in pagina.faqs %}
+    {
+      "@type": "Question",
+      "name": {{ faq.pregunta | tojson }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ faq.respuesta | tojson }}
+      }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs no-print" aria-label="Ruta de navegación">
+  <a href="/">Inicio</a> <span>/</span> <span>{{ pagina.h1 }}</span>
+</nav>
+
+<section class="hero-card card no-print">
+  <span class="pill pill-accent">{{ pagina.etiqueta }}</span>
+  <h1>{{ pagina.h1 }}</h1>
+  <p class="subtitle">{{ pagina.subtitulo }}</p>
+</section>
+
+<div class="print-header">
+  <p class="print-brand">UtilHoy · laboral.utilhoy.com.es</p>
+  <h2>Simulación orientativa de Renta: {{ pagina.h1 }}</h2>
+  <p id="dp-print-meta"></p>
+</div>
+
+<section class="calc-layout" aria-label="Simulador IRPF dos o más pagadores">
+  <!-- PANEL IZQUIERDO: PAGADORES + SITUACIÓN PERSONAL -->
+  <form id="dp-form" class="card form-card no-print" data-preset="{{ pagina.preset }}">
+    <div class="form-top-bar">
+      <h2>Tus pagadores del año</h2>
+      <div class="segmented mini-seg" role="group" aria-label="Ejercicio fiscal">
+        <button type="button" class="seg-btn is-active" data-dp-year="2026">Renta 2026</button>
+        <button type="button" class="seg-btn" data-dp-year="2027">Renta 2027</button>
+      </div>
+      <input type="hidden" id="dp-year" value="2026">
+    </div>
+
+    <div id="payers-container" class="payers-stack"></div>
+
+    <button type="button" id="btn-add-payer" class="btn-add-payer">+ Añadir otro pagador (3º, 4º...)</button>
+
+    <!-- ACORDEÓN MODELO 145 FAMILIAR -->
+    <details class="precise-accordion">
+      <summary>
+        <span>Situación familiar (hijos, edad, discapacidad, movilidad...)</span>
+        <span class="optional-tag">Opcional</span>
+      </summary>
+      <div class="precise-body">
+        <div class="subcard">
+          <h3>Mínimos personales y familiares (IRPF)</h3>
+
+          <div class="field">
+            <label>Hijos / descendientes a cargo (menores de 25 años o discapacidad)</label>
+            <div class="segmented seg-5" role="group" aria-label="Número de hijos">
+              <button type="button" class="seg-btn is-active" data-dp-hijos="0">0</button>
+              <button type="button" class="seg-btn" data-dp-hijos="1">1</button>
+              <button type="button" class="seg-btn" data-dp-hijos="2">2</button>
+              <button type="button" class="seg-btn" data-dp-hijos="3">3</button>
+              <button type="button" class="seg-btn" data-dp-hijos="4">4+</button>
+            </div>
+            <input type="hidden" id="dp-hijos" value="0">
+          </div>
+
+          <div id="dp-hijos-extras" class="nested-box" hidden>
+            <div class="field-row">
+              <div class="field">
+                <label for="dp-menores3">Menores de 3 años</label>
+                <select id="dp-menores3">
+                  <option value="0">Ninguno</option>
+                  <option value="1">1 hijo menor de 3 años</option>
+                  <option value="2">2 hijos menores de 3 años</option>
+                  <option value="3">3 hijos menores de 3 años</option>
+                  <option value="4">4 o más</option>
+                </select>
+              </div>
+              <div class="field checkbox-field">
+                <label class="check-label">
+                  <input type="checkbox" id="dp-por-entero">
+                  <span>Cómputo al 100% (monoparental / exclusivo)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="dp-edad">Edad del contribuyente</label>
+              <select id="dp-edad">
+                <option value="menor65">Menor de 65 años</option>
+                <option value="65a74">Entre 65 y 74 años</option>
+                <option value="75mas">75 años o más</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dp-discapacidad">Discapacidad acreditada</label>
+              <select id="dp-discapacidad">
+                <option value="ninguna">Ninguna</option>
+                <option value="33a64">Entre 33% y 64%</option>
+                <option value="33a64_mov">33%–64% movilidad reducida</option>
+                <option value="65mas">65% o superior</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="dp-ascendientes">Ascendientes mayores de 65 años a cargo</label>
+            <select id="dp-ascendientes">
+              <option value="0">Ninguno</option>
+              <option value="1">1 ascendiente</option>
+              <option value="2">2 o más</option>
+            </select>
+          </div>
+
+          <div class="check-stack">
+            <label class="check-label">
+              <input type="checkbox" id="dp-movilidad">
+              <span>Movilidad geográfica (+2.000 € de gasto deducible tras aceptar empleo en otro municipio)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <p id="dp-error" class="form-error" role="alert"></p>
+    <button type="submit" class="btn btn-primary btn-full">Calcular resultado de la Renta</button>
+  </form>
+
+  <!-- PANEL DERECHO: RESULTADO RENTA, SEMÁFORO LEGAL Y DESMITIFICADOR -->
+  <aside class="card result-card" aria-live="polite">
+    <span class="eyebrow" id="dp-res-eyebrow">Resultado estimado en la Renta</span>
+    <p id="dp-res-big" class="big-total">0,00 €</p>
+    <div class="total-subrow">
+      <span id="dp-res-verdict-line">Introduce tus ingresos para simular el resultado.</span>
+    </div>
+
+    <!-- SEMÁFORO OBLIGACIÓN DE DECLARAR (ART. 96 LIRPF) -->
+    <div id="dp-oblig-box" class="audit-box audit-info">
+      <div class="audit-head">
+        <strong id="dp-oblig-title">Comprobando obligación de declarar...</strong>
+        <span id="dp-oblig-pill" class="audit-pill">Art. 96</span>
+      </div>
+      <p id="dp-oblig-desc"></p>
+    </div>
+
+    <!-- BARRA VISUAL: LO YA RETENIDO VS LO QUE CORRESPONDE -->
+    <div class="mix-section">
+      <div class="mix-bar" aria-label="Retenciones cubiertas frente al impuesto anual">
+        <span class="mix-seg seg-ind" id="dp-bar-ret" style="width: 60%"></span>
+        <span class="mix-seg seg-ext" id="dp-bar-gap" style="width: 40%"></span>
+      </div>
+      <div class="mix-legend">
+        <span><i class="dot-ind"></i>Ya retenido (<b id="dp-pct-ret">0%</b>)</span>
+        <span><i class="dot-ext"></i><span id="dp-lbl-gap">Diferencia</span> (<b id="dp-pct-gap">0%</b>)</span>
+      </div>
+    </div>
+
+    <!-- DESGLOSE DE LA DECLARACIÓN -->
+    <div class="breakdown">
+      <div class="breakdown-row">
+        <span>Suma de ingresos brutos del año</span>
+        <strong id="dp-bruto-total">0,00 €</strong>
+      </div>
+      <div class="breakdown-row sub-muted">
+        <span>Suma 2º y restantes pagadores</span>
+        <strong id="dp-resto-pagadores">0,00 €</strong>
+      </div>
+      <div class="breakdown-row sub-muted">
+        <span>Cotizaciones Seguridad Social deducibles</span>
+        <strong id="dp-ss-total">-0,00 €</strong>
+      </div>
+      <div class="breakdown-row sub-muted">
+        <span>Otros gastos + reducción trabajo (Art. 19/20)</span>
+        <strong id="dp-gastos-red">-0,00 €</strong>
+      </div>
+      <div class="breakdown-row">
+        <span>Impuesto IRPF anual real (tipo medio <span id="dp-tipo-real">0,00%</span>)</span>
+        <strong id="dp-cuota-real">0,00 €</strong>
+      </div>
+      <div class="breakdown-row sub-muted">
+        <span>IRPF ya retenido entre todos los pagadores (<span id="dp-tipo-ret">0,00%</span>)</span>
+        <strong id="dp-ret-total">-0,00 €</strong>
+      </div>
+      <div class="breakdown-row subtotal-net">
+        <span id="dp-final-label">Diferencia estimada en la Renta</span>
+        <strong id="dp-final-amount">0,00 €</strong>
+      </div>
+    </div>
+
+    <!-- CAJA DESMITIFICADORA -->
+    <div class="employer-box">
+      <div class="employer-head">
+        <span>Mismo bruto con 1 solo pagador</span>
+        <strong id="dp-myth-cuota">0,00 €</strong>
+      </div>
+      <p class="employer-sub" id="dp-myth-copy">
+        El impuesto anual es idéntico con 1 o con 2 pagadores. Si te sale a pagar, es únicamente el IRPF que te faltó por adelantar mes a mes.
+      </p>
+    </div>
+
+    <div class="ticket-actions no-print">
+      <button type="button" id="dp-btn-pdf" class="btn-ticket">Guardar en PDF</button>
+      <button type="button" id="dp-btn-share" class="btn-ticket">Copiar enlace</button>
+    </div>
+    <p id="dp-share-fb" class="share-feedback no-print" role="status" aria-live="polite"></p>
+  </aside>
+</section>
+
+<section class="card info-card">
+  <h2>Por qué ocurre esto y cómo prepararte</h2>
+  <p>{{ pagina.nota_fiscal }}</p>
+</section>
+
+<section class="card faq-card no-print" aria-labelledby="faq-title">
+  <h2 id="faq-title">Preguntas frecuentes</h2>
+  <div class="faq-list">
+    {% for faq in pagina.faqs %}
+    <details {% if loop.first %}open{% endif %}>
+      <summary>{{ faq.pregunta }}</summary>
+      <p>{{ faq.respuesta }}</p>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="related-section no-print" aria-label="Otras calculadoras laborales">
+  <h2>Otras calculadoras laborales</h2>
+  <div class="related-grid">
+    {% for otra in relacionadas %}
+    <a href="/{{ otra.slug }}/" class="card related-card">
+      <span class="eyebrow">{{ otra.etiqueta }}</span>
+      <h3>{{ otra.h1 }}</h3>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/dos_pagadores.js" defer></script>
+{% endblock %}

@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "simulador-irpf-dos-pagadores",
+    "titulo_seo": "Calculadora IRPF 2 Pagadores 2026 y 2027 (¿A pagar o a devolver en la Renta?)",
+    "meta_desc": "Calcula gratis cuánto te saldrá a pagar o a devolver en la Declaración de la Renta si has tenido dos o más pagadores en España. Incluye nuevo límite de 2.500 € y Modelo 145.",
+    "h1": "Simulador de IRPF con 2 o más Pagadores",
+    "etiqueta": "Campaña Renta 2026 / 2027 · Límite 2º pagador 2.500 €",
+    "subtitulo": "Introduce lo cobrado en cada empresa (o paro SEPE) y cuánto IRPF te retuvieron. Comprobamos si estás obligado a declarar y estimamos el resultado real de tu Renta.",
+    "preset": "cambio_trabajo",
+    "resumen_corto": "Calcula si tu Renta saldrá a pagar o a devolver al cambiar de empresa o encadenar varios contratos en el mismo año.",
+    "nota_fiscal": "Tener dos pagadores nunca te hace pagar más impuestos totales: la cuota anual del IRPF depende únicamente de la suma total de tus ingresos brutos del año. El motivo por el que suele salir 'a pagar' es que cada empresa calcula tu retención mensual como si fuera tu único sueldo del año (aplicando un % bajo), por lo que en primavera simplemente liquidas la diferencia que cobraste de más mes a mes.",
+    "faqs": [
+      {
+        "pregunta": "¿Cuándo estoy obligado a hacer la Renta con dos pagadores?",
+        "respuesta": "Con la normativa vigente (Art. 96 LIRPF tras la reforma aplicable desde 2025), si la suma de lo cobrado del segundo y restantes pagadores supera los 2.500 € anuales, estás obligado a declarar a partir de 15.876 € brutos totales. Si el segundo pagador no supera los 2.500 €, el límite se mantiene en 22.000 €."
+      },
+      {
+        "pregunta": "¿Pago más impuestos por haber tenido dos empresas en el mismo año?",
+        "respuesta": "No. El impuesto anual total es exactamente el mismo que si hubieras ganado esa misma suma anual en una sola empresa. Lo único que cambia es que al haber tenido retenciones más bajas en cada nómina, ajustas la diferencia pendiente al presentar la Renta."
+      },
+      {
+        "pregunta": "¿Qué puedo hacer si cambio de trabajo a mitad de año para evitar un susto?",
+        "respuesta": "Puedes pedir por escrito a tu nueva empresa que te suba voluntariamente el porcentaje de IRPF en nómina hasta acercarlo al tipo efectivo anual que te muestra este simulador (nunca se puede pedir bajarlo del mínimo legal, pero sí subirlo)."
+      }
+    ]
+  },
+  {
+    "slug": "irpf-trabajo-y-paro-sepe",
+    "titulo_seo": "Calculadora Renta Trabajo + Paro (SEPE) como Segundo Pagador 2026 y 2027",
+    "meta_desc": "Calcula cuánto tendrás que pagar o te devolverán en la Declaración de la Renta si has cobrado nómina y prestación por desempleo del SEPE en el mismo año.",
+    "h1": "Calculadora IRPF: Trabajo + Paro (SEPE)",
+    "etiqueta": "SEPE segundo pagador · Retención 0% habitual",
+    "subtitulo": "El SEPE cuenta como un pagador más y suele aplicar un 0% o 2% de retención. Simula el impacto real en tu Renta antes de que llegue la campaña.",
+    "preset": "trabajo_paro",
+    "resumen_corto": "Simula el resultado de tu Renta al combinar salario de empresa y prestación por desempleo del SEPE.",
+    "nota_fiscal": "La prestación contributiva por desempleo (el paro del SEPE) tributa como rendimiento del trabajo igual que una nómina, pero rara vez lleva retención suficiente porque el SEPE solo mira el importe de la prestación. Además, recuerda que el SEPE solo descuenta la parte de Contingencias Comunes (4,70% sobre la base reguladora), no desempleo ni formación profesional.",
+    "faqs": [
+      {
+        "pregunta": "¿El paro del SEPE cuenta siempre como segundo pagador?",
+        "respuesta": "Sí. A efectos del IRPF, la prestación por desempleo del SEPE es un rendimiento del trabajo de un pagador distinto a tu empresa. Si el importe bruto cobrado del SEPE supera los 2.500 € y tus ingresos anuales totales pasan de 15.876 €, tendrás obligación de presentar la Renta."
+      },
+      {
+        "pregunta": "¿Puedo pedir al SEPE que me retenga más IRPF mientras cobro el paro?",
+        "respuesta": "Sí. Puedes solicitar el incremento voluntario del tipo de retención de IRPF en tu prestación a través de la sede electrónica del SEPE o presencialmente con cita previa para ir adelantando el impuesto y evitar un pago grande en la Renta."
+      },
+      {
+        "pregunta": "¿Cuenta la indemnización por despido para sumar en la Renta?",
+        "respuesta": "No, siempre que sea una indemnización obligatoria por despido improcedente u objetivo (reconocida en SMAC o sentencia) y no supere 180.000 €. En cambio, el finiquito (días trabajados, vacaciones no disfrutadas y pagas extra) sí tributa y suma en el bruto de tu empresa."
+      }
+    ]
+  }
+]
