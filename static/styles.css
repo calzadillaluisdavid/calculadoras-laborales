@@ -13,7 +13,7 @@
 
   --ink: #0f172a;
   --ink-secondary: #475569;
-  --ink-muted: #64748b;
+  --ink-muted: #526075;
 
   --cobalt: #2563eb;
   --cobalt-dark: #1d4ed8;
@@ -48,6 +48,7 @@ body {
   line-height: 1.6;
   padding: 0 16px 56px;
   min-height: 100vh;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -74,6 +75,20 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.result-card a:focus-visible,
+.result-card button:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
 }
 
 /* =========================================================
@@ -302,6 +317,11 @@ a {
   grid-template-columns: 1.15fr 0.85fr;
   gap: 20px;
   align-items: start;
+}
+
+.calc-layout > *,
+.field-row > * {
+  min-width: 0;
 }
 
 .form-card {
@@ -648,6 +668,13 @@ details p {
 /* =========================================================
    ADAPTABILIDAD MÓVIL Y TABLET
    ========================================================= */
+@media (max-width: 960px) {
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+}
+
 @media (max-width: 860px) {
   .calc-layout,
   .hub-grid,
@@ -668,13 +695,48 @@ details p {
   }
   .nav-links {
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px 12px;
   }
   .field-row {
     grid-template-columns: 1fr;
   }
   .card {
     padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 0 12px 48px;
+  }
+  .topbar {
+    margin: 12px auto 18px;
+    padding: 12px 14px;
+  }
+  .card {
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+  .mode-btn {
+    padding: 6px 9px;
+    font-size: 0.76rem;
+  }
+  .segmented-3 .seg-btn {
+    padding: 8px 6px;
+    font-size: 0.79rem;
+  }
+  .seg-5 .seg-btn {
+    padding: 8px 4px;
+    font-size: 0.8rem;
+  }
+  .ticket-actions {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ss-mini-grid {
+    grid-template-columns: 1fr;
   }
 }
 /* =========================================================
@@ -992,6 +1054,10 @@ details p {
   gap: 5px;
 }
 
+.mix-legend b {
+  font-variant-numeric: tabular-nums;
+}
+
 .mix-legend i {
   display: inline-block;
   width: 8px;
@@ -1026,6 +1092,10 @@ details p {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
+}
+
+.ticket-actions > * {
+  min-width: 0;
 }
 
 .btn-ticket {
@@ -1069,27 +1139,62 @@ details p {
    IMPRESIÓN / EXPORTAR INFORME LIMPIO EN PDF (A4)
    ========================================================= */
 @media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+  }
+  * {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
   body {
     background: #ffffff !important;
     color: #0f172a !important;
     padding: 0 !important;
+    min-height: auto !important;
+    font-size: 9.5pt;
+    line-height: 1.45;
   }
   .bg-glow,
   .topbar,
-  .no-print {
+  .no-print,
+  .site-footer p:not(.disclaimer) {
     display: none !important;
+  }
+  .container {
+    gap: 14px;
   }
   .print-header {
     display: block !important;
-    border-bottom: 2px solid #0f172a;
-    padding-bottom: 12px;
-    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    background: #eff6ff !important;
+    border: 1px solid #bfdbfe !important;
+    border-top: 4px solid #2563eb !important;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 4px;
+  }
+  .print-header h2 {
+    font-size: 1.25rem;
+    color: #0f172a !important;
+    margin: 4px 0;
+    letter-spacing: -0.02em;
+  }
+  .print-header p:last-child {
+    font-size: 0.84rem;
+    color: #334155 !important;
   }
   .print-brand {
-    font-size: 0.8rem;
-    font-weight: 700;
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
     text-transform: uppercase;
-    color: #2563eb;
+    letter-spacing: 0.06em;
+    color: #ffffff !important;
+    background: #2563eb !important;
+    padding: 3px 9px;
+    border-radius: 999px;
   }
   .calc-layout {
     display: block !important;
@@ -1099,20 +1204,160 @@ details p {
     background: #ffffff !important;
     color: #0f172a !important;
     border: 1px solid #cbd5e1 !important;
+    border-radius: 14px !important;
     box-shadow: none !important;
     position: static !important;
-    padding: 18px !important;
+    padding: 18px 20px !important;
+    break-inside: avoid;
   }
-  .result-card *,
+  .result-card {
+    border-top: 4px solid #1d4ed8 !important;
+  }
+  .result-card .eyebrow {
+    color: #2563eb !important;
+  }
   .big-total {
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    color: #1d4ed8 !important;
+    -webkit-text-fill-color: #1d4ed8 !important;
+  }
+  .big-total.tone-pay {
+    color: #b91c1c !important;
+    -webkit-text-fill-color: #b91c1c !important;
+  }
+  .big-total.tone-refund {
+    color: #0f766e !important;
+    -webkit-text-fill-color: #0f766e !important;
+  }
+  .total-subrow,
+  .breakdown-row,
+  .precision-head,
+  .precision-tip,
+  .mix-legend,
+  .employer-sub,
+  .ss-mini-grid,
+  .audit-box p {
+    color: #334155 !important;
+  }
+  .total-subrow strong,
+  .breakdown-row strong,
+  .precision-head strong,
+  .meta-box strong,
+  .employer-head strong,
+  .employer-sub strong,
+  .ss-mini-grid b,
+  .audit-head strong,
+  .subtotal-net {
     color: #0f172a !important;
-    -webkit-text-fill-color: #0f172a !important;
+  }
+  .sub-muted strong,
+  .discount-row strong {
+    color: #b91c1c !important;
+  }
+  .antiguedad-badge {
+    background: #eff6ff !important;
+    border-color: #93c5fd !important;
+    color: #1d4ed8 !important;
+  }
+  .breakdown {
+    border-top-color: #cbd5e1 !important;
+  }
+  .breakdown-row.subtotal {
+    border-top-color: #94a3b8 !important;
+    color: #0f172a !important;
+  }
+  .breakdown-row.highlight {
+    background: #ecfdf5 !important;
+    border: 1px solid #5eead4 !important;
+    color: #0f172a !important;
+    break-inside: avoid;
+  }
+  .breakdown-row.highlight strong,
+  .tax-note {
+    color: #0f766e !important;
   }
   .precision-box,
   .meta-box,
-  .breakdown-row.highlight {
+  .employer-box {
+    background: #f8faff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-left: 3px solid #2563eb !important;
+    color: #334155 !important;
+    break-inside: avoid;
+  }
+  .employer-head {
+    color: #1d4ed8 !important;
+  }
+  .tope-note {
+    color: #b45309 !important;
+  }
+  .ss-mini-grid {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+  .mix-bar {
+    background: #e2e8f0 !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+  .precision-bars span {
+    background: #e2e8f0 !important;
+  }
+  .lvl-1 .precision-bars span.filled { background: #d97706 !important; }
+  .lvl-2 .precision-bars span.filled { background: #0284c7 !important; }
+  .lvl-3 .precision-bars span.filled { background: #059669 !important; }
+  .lvl-4 .precision-bars span.filled { background: #0d9488 !important; }
+  .audit-box {
+    break-inside: avoid;
+  }
+  .audit-info {
+    background: #eff6ff !important;
+    border-color: #93c5fd !important;
+  }
+  .audit-info .audit-pill {
+    background: #dbeafe !important;
+    color: #1d4ed8 !important;
+  }
+  .audit-ok {
+    background: #ecfdf5 !important;
+    border-color: #6ee7b7 !important;
+  }
+  .audit-ok .audit-pill {
+    background: #d1fae5 !important;
+    color: #065f46 !important;
+  }
+  .audit-high {
+    background: #fffbeb !important;
+    border-color: #fcd34d !important;
+  }
+  .audit-high .audit-pill {
+    background: #fef3c7 !important;
+    color: #92400e !important;
+  }
+  .audit-low {
+    background: #fef2f2 !important;
+    border-color: #fca5a5 !important;
+  }
+  .audit-low .audit-pill {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+  }
+  .info-card {
+    background: #f8faff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-left: 4px solid #2563eb !important;
+    break-inside: avoid;
+  }
+  .site-footer {
+    margin-top: 14px;
+    font-size: 0.76rem;
+  }
+  .disclaimer {
     background: #f8fafc !important;
     border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+    padding: 10px 14px !important;
   }
 }
 /* =========================================================
@@ -1454,14 +1699,7 @@ details p {
   background: rgba(45, 212, 191, 0.26);
 }
 
-@media print {
-  .audit-box,
-  .employer-box,
-  .ss-mini-grid {
-    background: #F8FAFC !important;
-    border-color: #CBD5E1 !important;
-  }
-}
+/* Fin estilos V2.2 */
 /* =========================================================
    V2.3: SIMULADOR IRPF 2 PAGADORES Y RENTA
    ========================================================= */
@@ -1497,10 +1735,12 @@ details p {
   padding: 4px 9px;
   border-radius: 999px;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .payer-name-in {
   flex: 1;
+  min-width: 0;
   border: 1px solid transparent;
   background: transparent;
   font-weight: 700;
@@ -1537,6 +1777,10 @@ details p {
   grid-template-columns: 1fr auto;
   gap: 6px;
   align-items: stretch;
+}
+
+.ret-input-group > * {
+  min-width: 0;
 }
 
 .ret-unit-switch {
@@ -1595,5 +1839,17 @@ details p {
   background: #DBEAFE;
 }
 
-.big-total.tone-pay { color: #FCA5A5; }
-.big-total.tone-refund { color: #5EEAD4; }
+.big-total.tone-pay {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: #FCA5A5;
+}
+.big-total.tone-refund {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: #5EEAD4;
+}
